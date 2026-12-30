@@ -1,0 +1,11 @@
+import { SimulationService } from '../src/core/service.mjs';
+import { readFileSync,mkdirSync,writeFileSync } from 'node:fs';
+import { resolve,join } from 'node:path';
+const resourcesDir=resolve('resources'),dataDir=resolve('.test-output/smoke');
+const service=new SimulationService({dataDir,resourcesDir,getEngine:()=>({...JSON.parse(readFileSync('resources/engine/manifest.json')),path:join(resourcesDir,'engine',process.platform==='win32'?'simc.exe':'simc')}),getSettings:()=>({threads:1,maxJobs:1,timeoutMinutes:2,batchSize:2}),onChange:()=>{}});
+let profile=readFileSync('resources/examples/warrior.simc','utf8');
+const type=process.argv[2]||'quick';
+const req={type,profile,options:{iterations:50,targetError:0,fightLength:30,threads:1,seed:1234},setups:[{name:'Alternative ring',overrides:'finger1=,id=249621,ilevel=331'}]};
+const job=await service.submit(req);
+await new Promise((resolve,reject)=>{const timer=setInterval(()=>{const j=service.getJob(job.id);if(['completed','failed','cancelled'].includes(j.status)){clearInterval(timer);console.log(JSON.stringify({id:j.id,status:j.status,error:j.error,dps:j.result?.dps,comparisons:j.result?.comparisons},null,2));if(j.status==='failed')reject(Error(j.error));else resolve();}},100);});
+await service.shutdown();

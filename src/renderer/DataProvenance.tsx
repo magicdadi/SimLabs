@@ -1,0 +1,7 @@
+import React from 'react';
+import {provenanceWarnings} from '../core/provenance.mjs';
+export default function DataProvenance({engine={},dataset,mode='live',recorded=false,hashes}:any){
+ if(!dataset)return <p className="small muted data-provenance">Data snapshot was not recorded for this older report.</p>;
+ const warnings=provenanceWarnings(engine,dataset,mode),date=dataset.extractedAt?new Date(dataset.extractedAt).toLocaleString():null;
+ return <details className="panel data-provenance"><summary>Engine &amp; game data · {mode==='script'?'Script controlled':mode==='ptr'?'PTR':'Live'} · {dataset.patch||'Patch not recorded'}{dataset.verified!==true?' · Limited / unverified loot coverage':''}</summary><p>{recorded?'Recorded for this run':'Current configuration'} · SimulationCraft {engine.version||'Version unavailable'}</p><dl><dt>Engine live-data build</dt><dd>{engine.gameVersion||engine.patch||'Not recorded'}</dd><dt>Engine commit</dt><dd><code>{engine.commit||'Not recorded'}</code></dd><dt>Loot snapshot</dt><dd>{dataset.version||'Not recorded'}{date?` · ${date}`:''}</dd><dt>Season</dt><dd>{dataset.season||'Not recorded'}</dd><dt>Source</dt><dd>{dataset.source||'Not recorded'}</dd></dl><p>{dataset.notice||'Coverage has not been independently certified.'}</p>{warnings.map((text:string)=><p className="notice" key={text}>{text}</p>)}{hashes&&<details><summary>Recorded data fingerprints</summary><pre>{JSON.stringify(hashes,null,2)}</pre></details>}</details>;
+}

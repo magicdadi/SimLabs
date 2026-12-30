@@ -1,0 +1,5 @@
+import{readFileSync,writeFileSync}from'node:fs';
+const icons=JSON.parse(readFileSync('resources/icons/index.json'));let values={};try{values=JSON.parse(readFileSync('resources/data/tooltips.json'));}catch{}
+const queue=Object.keys(icons).filter(id=>!values[id]),total=queue.length;let count=0,failed=0;
+async function worker(){while(queue.length){const id=queue.shift();try{const r=await fetch(`https://nether.wowhead.com/tooltip/item/${id}?dataEnv=1&locale=0`,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error(r.status);const j=await r.json();if(typeof j.tooltip!=='string')throw Error('No tooltip');values[id]={html:j.tooltip,level:Number(j.tooltip.match(/<!--ilvl-->(\d+)/)?.[1])||null};}catch{failed++;}if(++count%200===0){writeFileSync('resources/data/tooltips.json',JSON.stringify(values));console.log(`${count}/${total} tooltips; ${failed} unavailable`);}}}
+await Promise.all(Array.from({length:6},worker));writeFileSync('resources/data/tooltips.json',JSON.stringify(values));console.log(`Bundled ${Object.keys(values).length} base item descriptions.`);

@@ -1,0 +1,9 @@
+{
+  "source": "Wowhead public item tooltip metadata and ZAM icon CDN",
+  "metadata": "https://nether.wowhead.com/tooltip/item/{id}?dataEnv=1&locale=0",
+  "artwork": "https://wow.zamimg.com/images/wow/icons/large/{icon}.jpg",
+  "copyright": "World of Warcraft artwork © Blizzard Entertainment; served by Wowhead/ZAM. Artwork is not covered by the SimLabs code license.",
+  "extractedAt": "2026-10-30T10:30:18.934Z",
+  "items": 4641,
+  "unavailable": 0
+}

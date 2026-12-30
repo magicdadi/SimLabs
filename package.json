@@ -1,0 +1,150 @@
+{
+  "name": "simlabs",
+  "version": "0.6.0",
+  "description": "Free. Open Source. Locally Powered. Offline World of Warcraft simulations.",
+  "type": "module",
+  "main": "src/main/main.mjs",
+  "license": "GPL-3.0-or-later",
+  "author": "SimLabs contributors",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "test:integration": "node --test tests/integration.test.mjs",
+    "test:typography": "node scripts/test-typography-ui.mjs",
+    "test:desktop": "node scripts/test-desktop.mjs",
+    "test:items": "node scripts/test-item-ui.mjs",
+    "test:portable": "node scripts/test-portable.mjs",
+    "customization:build": "node scripts/build-customization.mjs && node scripts/build-workshop.mjs && node scripts/build-recipe-presets.mjs && node scripts/build-catalyst-conversions.mjs && node scripts/build-enchant-scrolls.mjs && node scripts/build-enchant-requirements.mjs",
+    "workshop:build": "node scripts/build-workshop.mjs && node scripts/build-recipe-presets.mjs && node scripts/build-catalyst-conversions.mjs && node scripts/build-enchant-scrolls.mjs && node scripts/build-enchant-requirements.mjs",
+    "icons:spells": "node scripts/cache-spell-icons.mjs",
+    "icons:cache": "node scripts/cache-item-icons.mjs",
+    "engine:build": "node scripts/build-engine.mjs",
+    "data:build": "node scripts/build-data.mjs",
+    "source:bundle": "node scripts/bundle-source.mjs",
+    "package:portable": "npm run build && node scripts/build-portable.mjs",
+    "package:win": "npm run build && electron-builder --win nsis --x64",
+    "package:mac": "npm run build && electron-builder --mac dmg zip",
+    "package:linux": "npm run build && electron-builder --linux AppImage deb",
+    "package:dir": "npm run build && electron-builder --dir",
+    "test:portraits": "node scripts/test-portraits-ui.mjs",
+    "test:workshop": "node scripts/test-workshop-ui.mjs",
+    "test:workflows": "node scripts/test-workflows-ui.mjs",
+    "icons:currencies": "node scripts/cache-currency-icons.mjs",
+    "test:search": "node scripts/test-item-search-ui.mjs",
+    "test:reports": "node scripts/test-report-ui.mjs",
+    "test:topgear": "node scripts/test-topgear-refinements-ui.mjs",
+    "test:gem-combinations": "node scripts/test-gem-combinations-ui.mjs",
+    "test:droptimizer": "node scripts/test-droptimizer-layout-ui.mjs",
+    "data:audit": "node scripts/audit-item-catalog.mjs",
+    "test:tooltips": "node scripts/test-tooltips-ui.mjs",
+    "artwork:tables": "node scripts/fetch-artwork-tables.mjs",
+    "artwork:catalog": "node scripts/build-artwork-catalog.mjs",
+    "artwork:cache": "node scripts/cache-artwork-images.mjs && node scripts/cache-artwork-gaps.mjs && node scripts/pack-artwork.mjs",
+    "artwork:audit": "node scripts/audit-artwork.mjs",
+    "test:artwork": "node scripts/test-artwork-ui.mjs",
+    "test:accessibility": "node scripts/test-accessibility-ui.mjs",
+    "test:quick-setup": "node scripts/test-quick-setup-ui.mjs"
+  },
+  "dependencies": {
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@codemirror/lang-javascript": "^6.2.4",
+    "@codemirror/language": "^6.11.3",
+    "@codemirror/legacy-modes": "^6.5.1",
+    "@codemirror/search": "^6.5.11",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.38.6",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@uiw/react-codemirror": "^4.25.3",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.12",
+    "lucide-react": "^1.96.0",
+    "playwright": "^1.56.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "build": {
+    "appId": "org.simlabs.desktop",
+    "productName": "SimLabs",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources/branding"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/raid-art/*.jpg",
+      "LICENSE",
+      "THIRD_PARTY_LICENSES.md",
+      "src/main/**/*",
+      "src/core/**/*",
+      "src/updater/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": ".",
+        "filter": [
+          "**/*",
+          "!branding/**",
+          "!icons/*.jpg"
+        ]
+      }
+    ],
+    "asar": true,
+    "compression": "normal",
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "resources/branding/icon.ico",
+      "artifactName": "SimLabs-${version}-windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "license": "LICENSE",
+      "artifactName": "SimLabs-${version}-windows-${arch}-setup.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "resources/branding/icon.png",
+      "category": "public.app-category.games",
+      "identity": null,
+      "artifactName": "SimLabs-${version}-macos-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "resources/branding/icon.png",
+      "category": "Game",
+      "maintainer": "SimLabs contributors",
+      "artifactName": "SimLabs-${version}-linux-${arch}.${ext}"
+    },
+    "publish": null
+  },
+  "overrides": {
+    "minimatch@>=7 <11": "11.0.31",
+    "app-builder-lib": {
+      "semver": "7.8.6"
+    },
+    "tar": "8.2.3"
+  }
+}

@@ -1,0 +1,7 @@
+import{Worker}from'node:worker_threads';
+import{createHash}from'node:crypto';
+export class PreviewWorker{
+ constructor(resourcesDir){this.worker=new Worker(new URL('../core/preview-worker.mjs',import.meta.url),{workerData:{resourcesDir}});this.next=0;this.pending=new Map();this.cache=new Map();this.worker.on('message',({id,value,error})=>{const p=this.pending.get(id);if(!p)return;this.pending.delete(id);if(error)p.reject(Error(error));else{if(!value.stale){if(this.cache.size>=80)this.cache.delete(this.cache.keys().next().value);this.cache.set(p.key,value);}p.resolve(value);}});this.worker.on('error',e=>{for(const p of this.pending.values())p.reject(e);this.pending.clear();});}
+ preview(request,dataPath){const{options,strategy,mode,name,...selection}=request;const key=createHash('sha256').update(JSON.stringify([dataPath,selection,{fightStyle:options?.fightStyle,dummyMode:options?.dummyMode,bloodlustTime:options?.bloodlustTime,bloodlust:options?.buffs?.bloodlust,powerInfusionTimes:options?.powerInfusionTimes,ptr:options?.ptr,consumables:options?.consumables,extraOptions:options?.extraOptions}])).digest('hex');if(this.cache.has(key))return Promise.resolve(this.cache.get(key));return new Promise((resolve,reject)=>{const id=++this.next;this.pending.set(id,{resolve,reject,key});this.worker.postMessage({id,request,dataPath});});}
+ close(){for(const p of this.pending.values())p.resolve({stale:true});this.pending.clear();return this.worker.terminate();}
+}

@@ -1,0 +1,9 @@
+# Consumable compatibility (0.4.12)
+
+The old catalog tokenizer converted punctuation into underscores, while the bundled native util::tokenize removes hyphens. Thus Fel-Kissed Filet must be felkissed_filet, not fel_kissed_filet; Void-Kissed Fish Rolls must be voidkissed_fish_rolls. The generator now uses the native token rules. All 44 mismatched catalog tokens were corrected, including older foods. Historical aliases stay recognized in normal generated baseline and profileset directives and are deduplicated in comparison selections. Unknown values still receive actual engine validation; food is never silently disabled or replaced. Original imports and Advanced scripts remain verbatim.
+
+The exact bundled engine was also used to audit all 89 current-expansion food entries separately in live and PTR modes. 42 initialize successfully; 47 fail, including hearty variants and several non-buff foods/drinks. Support results are pinned to the engine commit in resources/data/consumable-support.json and included in customization.json. The picker disables entries known to fail in both modes. The default/recommended eight foods all pass in both modes. Older-expansion Show All entries have not all been audited.
+
+Repeat the audit after updating the engine/catalog: node scripts/audit-food-support.mjs. The catalog generator preserves matching pinned support results. Native regression tests initialize every currently supported seasonal food in profilesets in both modes, plus a service-level Top Gear test using historical Fel-Kissed and Void-Kissed tokens.
+
+Source evidence is in the matching bundled SimulationCraft source: engine/util/util.cpp (util::tokenize), engine/player/consumable.cpp (find_consumable), and generated item_data.inc/item_data_ptr.inc. These checks establish initialization compatibility, not independent verification of every food effect's numerical implementation.

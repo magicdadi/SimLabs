@@ -1,0 +1,16 @@
+import { readFileSync,writeFileSync,mkdirSync,readdirSync,statSync,existsSync,copyFileSync } from 'node:fs';
+import { join,resolve,relative } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import {PackageZip} from './package-zip.mjs';
+const root=resolve(import.meta.dirname,'..'),dest=join(root,'resources/source');mkdirSync(dest,{recursive:true});
+const manifest=JSON.parse(readFileSync(join(root,'resources/engine/manifest.json')));
+const simcSource=join(dest,`simulationcraft-${manifest.commit}.tar.gz`);
+execFileSync('git',['-C',join(root,'upstream/simc'),'archive','--format=tar.gz',`--output=${simcSource}`,manifest.commit],{stdio:'inherit',windowsHide:true});
+const pkg=JSON.parse(readFileSync(join(root,'package.json')));
+const zip=new PackageZip();
+const directories=['src','scripts','tests','docs','.github','resources/data','resources/examples','resources/licenses','resources/branding','resources/icons'];
+for(const dir of directories)if(existsSync(join(root,dir)))zip.addLocalFolder(join(root,dir),dir,name=>!name.endsWith('.jpg'));
+for(const name of ['resources/artwork.slpack','public/raid-art/sources.json','package.json','package-lock.json','tsconfig.json','vite.config.mjs','index.html','.gitignore','LICENSE','README.md','CONTRIBUTING.md','CHANGELOG.md','THIRD_PARTY_LICENSES.md','resources/engine/manifest.json','resources/update-config.json'])if(existsSync(join(root,name)))zip.addLocalFile(join(root,name),name);
+const source=join(dest,`simlabs-${pkg.version}.zip`);await zip.writeZip(source);
+writeFileSync(join(dest,'README.txt'),`Corresponding source is included here.\nSimLabs: simlabs-${pkg.version}.zip\nSimulationCraft: simulationcraft-${manifest.commit}.tar.gz\nTo rebuild, see README.md in the SimLabs source.\nThe exact upstream commit and build flags are recorded in resources/engine/manifest.json and scripts/build-engine.mjs.\nNo network service is necessary to use the packaged app. Network access is required to install build dependencies.\n`);
+console.log(`Bundled SimLabs and SimulationCraft corresponding source (${Math.round((statSync(source).size+statSync(simcSource).size)/1048576)} MB).`);

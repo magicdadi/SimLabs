@@ -1,0 +1,31 @@
+import {_electron as electron} from 'playwright';import assert from 'node:assert/strict';import {mkdirSync,writeFileSync} from 'node:fs';import {resolve,join} from 'node:path';
+const out=resolve('.test-output/gem-combinations-ui-'+Date.now());mkdirSync(out,{recursive:true});const env={...process.env,SIMLABS_DATA_DIR:join(out,'user-data')};delete env.ELECTRON_RUN_AS_NODE;
+const app=await electron.launch({...(env.SIMLABS_TEST_EXE?{executablePath:env.SIMLABS_TEST_EXE,args:[]}:{args:[resolve('.')]}),env,timeout:60000}),page=await app.firstWindow(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+try{
+ await page.getByRole('button',{name:'Try an example',exact:true}).click();await page.getByRole('button',{name:'Nerd mode',exact:true}).click();const original=await page.evaluate(()=>window.simlabs.invoke('example')),profile=original.replace(/,gem_id=[^,\r\n]+/g,'').replace(/,bonus_id=[^,\r\n]+/g,',ilevel=334').replace(/^neck=(.*)$/m,'neck=$1,gem_id=0/0').replace(/^finger1=(.*)$/m,'finger1=$1,gem_id=0').replace(/^finger2=(.*)$/m,'finger2=$1,gem_id=0').replace(/^(head|waist|wrists)=(.*)$/gm,'$1=$2,gem_id=0');await page.getByRole('button',{name:'Edit import',exact:true}).click();await page.locator('.profile-input').fill(profile);await page.getByRole('button',{name:'Use this character',exact:true}).click();
+ await page.locator('.fight-panel>.form-grid>.field').filter({hasText:'Fight length'}).locator('input').fill('20');await page.locator('.fight-panel>details').first().locator('summary').click();await page.getByRole('spinbutton',{name:/Iteration limit/}).fill('30');await page.getByRole('spinbutton',{name:/Target error/}).fill('0');
+ await page.locator('.sidebar nav button').filter({has:page.getByText('Top Gear',{exact:true})}).click();await page.getByRole('checkbox',{name:'Replace Existing Gems/Enchants',exact:true}).check();
+ const ids=[240916,240914,240918,240906,240908,240910,240890,240892,240894,240898,240900,240902,240983,240967];
+ const gem=id=>page.locator('#enhancement-gems input[aria-label$=" '+id+'"]');
+ for(const id of ids)await gem(id).check();
+ const check=name=>page.getByRole('checkbox',{name,exact:true});
+ await check('Always use selected diamond').check();
+ await check('Only max gem colors').check();
+ const summary=page.locator('.gem-speed strong');
+ await summary.filter({hasText:/1,?456 distinct/}).waitFor();
+ await check('Merge equivalent Flawless gems').uncheck();
+ await summary.filter({hasText:/6,?048 distinct/}).waitFor();
+ await check('Merge equivalent Flawless gems').check();
+ await check('Fast shortlist').check();
+ await page.locator('.strategy-summary').filter({hasText:/Refine the top 100 only/}).waitFor();
+ await page.locator('#enhancement-gems').screenshot({path:join(out,'gem-optimization.png')});
+ for(const id of ids.filter(id=>![240916,240906,240892,240900,240967].includes(id)))await gem(id).uncheck();
+ await page.getByRole('spinbutton',{name:'Fights per screening setup'}).fill('20');
+ await page.getByRole('spinbutton',{name:'Alternatives to refine'}).fill('3');
+ await page.locator('.strategy-summary').filter({hasText:/Refine the top 3 only/}).waitFor();
+ await page.getByRole('button',{name:'Run Simulation'}).click();
+ await page.locator('.screening-report').waitFor({timeout:60000});
+ const result=await page.locator('.screening-report').innerText();
+ assert.match(result,/3 of 10/);
+ assert.deepEqual(errors,[]);console.log(result,out);
+}catch(e){await page.screenshot({path:join(out,'failure.png')}).catch(()=>{});console.error((await page.locator('body').innerText()).slice(-3500));throw e;}finally{await app.close();}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "version": "1210-01",
+  "commit": "1b05a8134b08ca7ca6eb504fb2b7c8676ed0ce3c",
+  "platform": "win32",
+  "arch": "x64",
+  "entrypoint": "simc.exe",
+  "executable": "simc.exe",
+  "patch": "12.1.7",
+  "gameVersion": "12.1.7.71423",
+  "build": "71423",
+  "source": "https://github.com/simulationcraft/simc/tree/1b05a8134b08ca7ca6eb504fb2b7c8676ed0ce3c",
+  "sha256": "3a2f275698d0d54793d45dbbd9cf772549fc81ef5adc236a25863a3bc8cfd3cd",
+  "networking": false,
+  "channel": "recommended",
+  "verification": "Run npm test before distribution"
+}

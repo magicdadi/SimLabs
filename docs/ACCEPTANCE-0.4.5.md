@@ -1,0 +1,15 @@
+# SimLabs 0.4.5 acceptance — 2026-10-30
+
+Top Gear displays each slot's candidates in descending known item-level order, including imported and modified/crafted alternatives. Unknown levels remain at the bottom and empty off hand remains last. The existing equipped-gear native inspection still resolves equipped item levels.
+
+Gems have their own section, outside the enchant-card grid: Blue/Lapis, Orange/Garnet, Green/Peridot and Purple/Amethyst columns, with Eversong Diamonds in a Meta Gems column to the side. Other current gems remain available through Show All. Controls remain keyboard/click accessible; attempting Always Use or Only Max Colors with no meta selected shows a clear validation error without enabling the ineffective setting. Removing the last selected meta clears those two rules. Shared-socket and unique-gem native constraints are preserved.
+
+Report consumables compare against the effective original profile/options/native baseline. Changed food, flasks, potions, augmentation and oils use yellow highlights and replacement descriptions. Compact rankings always show flask/food, plus any other changed consumable. The native report UI test includes Light's Potential versus Liquid Luster and confirms detailed reruns preserve the selected food.
+
+Leg options previously used native enchant-effect text as a product name. The repeatable workshop builder now also maps native tokens to ItemSparse products. Forest Hunter's Armor Kit, Blood Knight's Armor Kit and Thalassian Scout Armor Kit have actual item names and bundled icons/descriptions. No scaling values are invented; uncertain scroll-rank correspondence remains explicitly labelled as a base description. Native enchant IDs/ranks used for simulation are unchanged.
+
+Droptimizer filters armor, class, selected-spec primary stats, weapon proficiency and occupied hand constraints. Source requests exclude incompatible items before submission; the displayed exclusion pool and comparison generator use the same eligibility helper. A Warrior excludes Cincture of the Abyssal Grotto (cloth/Intellect); a Mage can still receive it. Unknown or incompatible items are not sent to native comparisons. Metadata cannot guarantee all live loot-specialization/proc restrictions; installed snapshot coverage limitations remain.
+
+71 backend tests pass. New tests exercise actual native applicable-drop simulation, omission of the Grotto belt without warning spam, primary-stat/hand restrictions, leg product/icon/tooltip mapping and changed-consumable state. Desktop checks verify descending levels, same-row gem columns, separate meta placement, prerequisite errors, actual armor-kit hovers, class-filtered source choices and yellow consumable differences. Workshop/report regressions pass. Versioned delivery verification records packaged/offline/installer checks after execution.
+
+Source and engine are bundled. Production update publication remains deferred; Windows is unsigned. No clean VM or native macOS/Linux execution is claimed.

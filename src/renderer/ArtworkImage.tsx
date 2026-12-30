@@ -1,0 +1,8 @@
+import React,{useEffect,useState,useSyncExternalStore}from'react';
+import{FALLBACK_ARTWORK}from'../core/artwork-fallback.mjs';
+const cache=new Map<string,{value:Promise<string|null>;expires:number}>(),listeners=new Set<()=>void>();let revision=0;
+export function invalidateArtwork(){cache.clear();revision++;for(const fn of listeners)fn();}
+const subscribe=(fn:()=>void)=>{listeners.add(fn);return()=>{listeners.delete(fn);};};
+export function loadArtwork(kind:string,params:any){const key=kind+JSON.stringify(params),saved=cache.get(key);if(saved&&saved.expires>Date.now())return saved.value;const entry={value:null as Promise<string|null>,expires:Infinity};entry.value=window.simlabs.invoke(kind,params).then(value=>{if(!value)entry.expires=Date.now()+30000;return value||null;}).catch(()=>{entry.expires=Date.now()+30000;return null;});if(cache.size>=256)cache.delete(cache.keys().next().value);cache.set(key,entry);return entry.value;}
+export function useArtwork(kind:string,params:any){const version=useSyncExternalStore(subscribe,()=>revision),key=kind+JSON.stringify(params)+version,[value,setValue]=useState<{key:string;src:string|null}>({key:'',src:null});useEffect(()=>{let active=true;setValue({key,src:null});loadArtwork(kind,params).then(src=>{if(active)setValue({key,src});});return()=>{active=false;};},[key]);return value.key===key?value.src:null;}
+export default function ArtworkImage({src}: {src:string|null}){const[broken,setBroken]=useState<string|null>(null),resolved=!!src&&src!==broken;return <img src={resolved?src:FALLBACK_ARTWORK} data-artwork={resolved?'resolved':'fallback'} alt="" onError={()=>{if(src)setBroken(src);}}/>;}

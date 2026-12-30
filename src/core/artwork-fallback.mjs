@@ -1,0 +1,2 @@
+// Local, code-drawn fallback. Never substitutes another item's or spell's artwork.
+export const FALLBACK_ARTWORK='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="2" fill="#171a20" stroke="#696357"/><path d="M14 14a6 6 0 0 1 12 0c0 5-6 4-6 9" fill="none" stroke="#b9aa88" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="29" r="1.8" fill="#b9aa88"/></svg>');

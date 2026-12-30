@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "engineCommit": "1b05a8134b08ca7ca6eb504fb2b7c8676ed0ce3c",
+  "checkedAt": "2026-12-15T16:23:06.102Z",
+  "uniqueImages": 20942,
+  "imageBytes": 38428553,
+  "mappedImageNames": 20779,
+  "missingMappedImages": 0,
+  "currencies": {
+    "total": 5,
+    "bundled": 5
+  },
+  "modes": {
+    "live": {
+      "build": "12.1.7.71423",
+      "equipment": {
+        "total": 110727,
+        "bundled": 110628,
+        "missing": 99
+      },
+      "nativeItems": {
+        "total": 116346,
+        "bundled": 116246,
+        "missing": 100
+      },
+      "gems": {
+        "total": 1686,
+        "bundled": 1686,
+        "missing": 0
+      },
+      "currentGems": {
+        "total": 75,
+        "bundled": 75,
+        "missing": 0
+      },
+      "enchantScrolls": {
+        "total": 312,
+        "bundled": 312,
+        "missing": 0
+      },
+      "consumables": {
+        "total": 870,
+        "bundled": 870,
+        "missing": 0
+      },
+      "nativeSpells": {
+        "total": 32092,
+        "bundled": 31183,
+        "missing": 909
+      },
+      "nativeSpellMappings": {
+        "total": 31152,
+        "bundled": 31152,
+        "missing": 0
+      },
+      "aplGlobal": {
+        "total": 277,
+        "bundled": 277,
+        "missing": 0
+      },
+      "aplByClass": {
+        "warrior": {
+          "tokens": 53,
+          "bundledTokens": 53
+        },
+        "paladin": {
+          "tokens": 35,
+          "bundledTokens": 35
+        },
+        "hunter": {
+          "tokens": 33,
+          "bundledTokens": 33
+        },
+        "rogue": {
+          "tokens": 49,
+          "bundledTokens": 49
+        },
+        "priest": {
+          "tokens": 39,
+          "bundledTokens": 39
+        },
+        "deathknight": {
+          "tokens": 46,
+          "bundledTokens": 46
+        },
+        "shaman": {
+          "tokens": 33,
+          "bundledTokens": 33
+        },
+        "mage": {
+          "tokens": 41,
+          "bundledTokens": 41
+        },
+        "warlock": {
+          "tokens": 49,
+          "bundledTokens": 49
+        },
+        "monk": {
+          "tokens": 39,
+          "bundledTokens": 39
+        },
+        "druid": {
+          "tokens": 11,
+          "bundledTokens": 11
+        },
+        "demonhunter": {
+          "tokens": 44,
+          "bundledTokens": 44
+        },
+        "evoker": {
+          "tokens": 33,
+          "bundledTokens": 33
+        }
+      }
+    },
+    "ptr": {
+      "build": "12.2.0.71371",
+      "equipment": {
+        "total": 112058,
+        "bundled": 111030,
+        "missing": 1028
+      },
+      "nativeItems": {
+        "total": 117705,
+        "bundled": 116672,
+        "missing": 1033
+      },
+      "gems": {
+        "total": 1686,
+        "bundled": 1686,
+        "missing": 0
+      },
+      "currentGems": {
+        "total": 75,
+        "bundled": 75,
+        "missing": 0
+      },
+      "enchantScrolls": {
+        "total": 312,
+        "bundled": 312,
+        "missing": 0
+      },
+      "consumables": {
+        "total": 870,
+        "bundled": 870,
+        "missing": 0
+      },
+      "nativeSpells": {
+        "total": 32587,
+        "bundled": 31596,
+        "missing": 991
+      },
+      "nativeSpellMappings": {
+        "total": 31565,
+        "bundled": 31565,
+        "missing": 0
+      },
+      "aplGlobal": {
+        "total": 276,
+        "bundled": 276,
+        "missing": 0
+      },
+      "aplByClass": {
+        "warrior": {
+          "tokens": 53,
+          "bundledTokens": 53
+        },
+        "paladin": {
+          "tokens": 35,
+          "bundledTokens": 35
+        },
+        "hunter": {
+          "tokens": 33,
+          "bundledTokens": 33
+        },
+        "rogue": {
+          "tokens": 48,
+          "bundledTokens": 48
+        },
+        "priest": {
+          "tokens": 40,
+          "bundledTokens": 40
+        },
+        "deathknight": {
+          "tokens": 46,
+          "bundledTokens": 46
+        },
+        "shaman": {
+          "tokens": 33,
+          "bundledTokens": 33
+        },
+        "mage": {
+          "tokens": 41,
+          "bundledTokens": 41
+        },
+        "warlock": {
+          "tokens": 49,
+          "bundledTokens": 49
+        },
+        "monk": {
+          "tokens": 38,
+          "bundledTokens": 38
+        },
+        "druid": {
+          "tokens": 11,
+          "bundledTokens": 11
+        },
+        "demonhunter": {
+          "tokens": 44,
+          "bundledTokens": 44
+        },
+        "evoker": {
+          "tokens": 33,
+          "bundledTokens": 33
+        }
+      }
+    }
+  },
+  "limits": "Counts describe the pinned native catalog and known item identities, not seasonal availability or full spec suitability. Missing/default appearances and spells with no icon field use explicit fallback artwork; unresolved APL names are not assigned arbitrary spell images.",
+  "imageManifestSha256": "3da62b7a45e4016192628f24cca2b26ba6c647702bc0c14d69e3e21cc050bd02"
+}

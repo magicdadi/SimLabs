@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "version": "12.1.5.70575-710c240-11",
+  "patch": "12.1.5",
+  "build": "12.1.5.70575",
+  "season": "Midnight Season 2 (12.1)",
+  "extractedAt": "2026-10-30T13:26:49.666Z",
+  "source": "Wago DB2 12.1.5.70575; SimulationCraft 710c2408bfd3ae4df71b8cd55cdf01f63fd6c926; MIT Localbots curated delves",
+  "verified": false,
+  "notice": "Incomplete offline snapshot. Current-season journal flags can include gated or older sources. Raid difficulty bonus trees are extracted from DB2; verify availability in game. Dungeon/vault reward levels use a curated seasonal table and remain unverified. This catalog does not update the engine’s embedded game data.",
+  "engineCommit": "710c2408bfd3ae4df71b8cd55cdf01f63fd6c926",
+  "requiredEnginePatch": "12.1.5",
+  "sources": [
+    {
+      "table": "CraftingData",
+      "url": "https://wago.tools/db2/CraftingData/csv?build=12.1.5.70575",
+      "sha256": "112f678283abad87684ff9b94c13bd23cba42853cae81966ed32ec54a542b24c"
+    },
+    {
+      "table": "Map",
+      "url": "https://wago.tools/db2/Map/csv?build=12.1.5.70575",
+      "sha256": "9039064c63905730a8112cbb9b805de2f43520040fc9c04cf36d1c548434b524"
+    },
+    {
+      "table": "JournalInstance",
+      "url": "https://wago.tools/db2/JournalInstance/csv?build=12.1.5.70575",
+      "sha256": "86fa8069ef8454b90826f27581a2b0ce705295083a1f5374bb733abc051c7840"
+    },
+    {
+      "table": "JournalTierXInstance",
+      "url": "https://wago.tools/db2/JournalTierXInstance/csv?build=12.1.5.70575",
+      "sha256": "4c631bda07884f8b36c0d0d50404dc0082d968f7b6a202e393c1b7d6b75e1d88"
+    },
+    {
+      "table": "JournalEncounter",
+      "url": "https://wago.tools/db2/JournalEncounter/csv?build=12.1.5.70575",
+      "sha256": "a1ea294c56801ee05fc5183f355c91b0fdd92ec93f9b9e41fb304a26d577b954"
+    },
+    {
+      "table": "JournalEncounterItem",
+      "url": "https://wago.tools/db2/JournalEncounterItem/csv?build=12.1.5.70575",
+      "sha256": "5203576d974e31df9ce4c02d05e8a45902b81a4ae91853834ffb48a25debe787"
+    },
+    {
+      "table": "ItemSparse",
+      "url": "https://wago.tools/db2/ItemSparse/csv?build=12.1.5.70575",
+      "sha256": "f01d63a9a49686df5064042798ee768fdee67a9c42e5ce69299729d9ebbf6ab3"
+    },
+    {
+      "table": "ItemLimitCategory",
+      "url": "https://wago.tools/db2/ItemLimitCategory/csv?build=12.1.5.70575",
+      "sha256": "0b9adee501cb2dccdc3baaf8a55ef04e5f8779c1f17f1abb240239fbc5a6dd46"
+    },
+    {
+      "table": "DungeonEncounter",
+      "url": "https://wago.tools/db2/DungeonEncounter/csv?build=12.1.5.70575",
+      "sha256": "3a8d291ed8cfaadeaced0269fa53962a2f0263ca2eb0dca02b95876269d9a76d"
+    },
+    {
+      "table": "ItemXBonusTree",
+      "url": "https://wago.tools/db2/ItemXBonusTree/csv?build=12.1.5.70575",
+      "sha256": "0eb978b26edbcabb13f1ac2108ae5a8f89fb23662b1d5104b50fc20d7efdcd2a"
+    },
+    {
+      "table": "ItemBonusTreeNode",
+      "url": "https://wago.tools/db2/ItemBonusTreeNode/csv?build=12.1.5.70575",
+      "sha256": "01aeb845cb21ae028ec3918f82e0819a9ad48d945d4b59ebdb8060377ec598a9"
+    },
+    {
+      "table": "ItemBonusListGroupEntry",
+      "url": "https://wago.tools/db2/ItemBonusListGroupEntry/csv?build=12.1.5.70575",
+      "sha256": "f07be2bfe219aa9ebd0d2fcfffe716678d951cc8b7b9fd01d7bed5a3cb5ec31c"
+    }
+  ],
+  "tierTokenProvenance": {
+    "build": "12.1.5.70575",
+    "engineCommit": "710c2408bfd3ae4df71b8cd55cdf01f63fd6c926",
+    "sources": {
+      "upstream/wago/ItemSparse.csv": "f01d63a9a49686df5064042798ee768fdee67a9c42e5ce69299729d9ebbf6ab3",
+      "upstream/wago/ItemXItemEffect-12.1.5.70575.csv": "568e36454d6bbb8992d250c852cc43e8a8939806d367121ecb57ed97b6112729",
+      "upstream/wago/ItemEffect-12.1.5.70575.csv": "d8f8e214c25e08722e34b66da57d29163211b206b4ce5aeee799163f454520f9",
+      "upstream/simc/engine/dbc/generated/spelltext_data.inc": "6c4b5c3c22aade88149a9c68710830e8b6da31eb3e50dc679a0df80797318e8d",
+      "upstream/wago/JournalEncounter.csv": "a1ea294c56801ee05fc5183f355c91b0fdd92ec93f9b9e41fb304a26d577b954",
+      "upstream/wago/JournalEncounterItem.csv": "5203576d974e31df9ce4c02d05e8a45902b81a4ae91853834ffb48a25debe787",
+      "upstream/wago/ItemXBonusTree.csv": "0eb978b26edbcabb13f1ac2108ae5a8f89fb23662b1d5104b50fc20d7efdcd2a",
+      "upstream/wago/ItemBonusTreeNode.csv": "01aeb845cb21ae028ec3918f82e0819a9ad48d945d4b59ebdb8060377ec598a9",
+      "upstream/wago/bonuses.json": "559358071f9841713c5afb21efd659f3272838503d4d645a49a96bd399e7f051",
+      "upstream/simc/engine/dbc/generated/item_set_bonus.inc": "9956f9473e33978d384c32c3b4f964e3cc8f7ee9390e403826299a5df56a002b"
+    },
+    "exchangeReference": "https://worldofwarcraft.blizzard.com/en-gb/news/24293281",
+    "raidBonusContexts": [
+      149,
+      150,
+      151,
+      152
+    ],
+    "bonusRollReference": "https://www.curseforge.com/wow/addons/specloot/files/8950332/additional-files"
+  },
+  "lootSpecProvenance": {
+    "build": "12.1.5.70575",
+    "engineCommit": "710c2408bfd3ae4df71b8cd55cdf01f63fd6c926",
+    "url": "https://wago.tools/db2/ItemSpecOverride/csv?build=12.1.5.70575",
+    "sources": {
+      "upstream/wago/ItemSpecOverride-12.1.5.70575.csv": "2cd6c7a6823e4f4e9acc696257580ae0c7fb97f6f9c2f9961e44d9589b1517ec",
+      "upstream/simc/engine/dbc/generated/sc_specialization_data.inc": "78eb65033cbc24304192e7ad5def09b98412c0c3881fb73c9ab6f6ec64886ddd"
+    },
+    "itemCount": 89,
+    "unmappedSpecIds": [
+      1444,
+      1446,
+      1447,
+      1448,
+      1449,
+      1450,
+      1451,
+      1452,
+      1453,
+      1454,
+      1455,
+      1456,
+      1465,
+      1478
+    ]
+  },
+  "vaultTierProvenance": {
+    "build": "12.1.5.70575",
+    "sources": {
+      "upstream/wago/ItemXBonusTree.csv": "0eb978b26edbcabb13f1ac2108ae5a8f89fb23662b1d5104b50fc20d7efdcd2a",
+      "upstream/wago/ItemBonusTreeNode.csv": "01aeb845cb21ae028ec3918f82e0819a9ad48d945d4b59ebdb8060377ec598a9"
+    },
+    "dungeonContext": 35,
+    "worldContext": 108,
+    "dungeonItems": 65,
+    "worldItems": 65
+  },
+  "outdoorLootProvenance": {
+    "build": "12.1.5.70575",
+    "pools": [
+      {
+        "tree": 6060,
+        "sourceKind": "prey",
+        "source": "Prey",
+        "count": 59,
+        "example": 275531
+      },
+      {
+        "tree": 5886,
+        "sourceKind": "ritual",
+        "source": "Field Accolade caches",
+        "count": 160,
+        "example": 263923
+      }
+    ],
+    "containers": [
+      {
+        "ID": "275726",
+        "Description_lang": "A chest containing a piece of Champion equipment, supplies, gold, and a chance for professions materials. Your first four Preyhunter's containers awarded by hunts a week also have a chance to include Corrosive Souls.",
+        "Display_lang": "Preyhunter's Champion Chest"
+      },
+      {
+        "ID": "275822",
+        "Description_lang": "A chest containing a piece of Veteran equipment, supplies, gold, and a chance for professions materials. Your first four Preyhunter's containers awarded by hunts a week also have a chance to include Corrosive Souls.",
+        "Display_lang": "Preyhunter's Veteran Chest"
+      },
+      {
+        "ID": "275918",
+        "Description_lang": "A chest containing a piece of Adventurer equipment, supplies, gold, and a chance for professions materials. Your first four Preyhunter's containers awarded by hunts a week also have a chance to include Corrosive Souls.",
+        "Display_lang": "Preyhunter's Adventurer Chest"
+      },
+      {
+        "ID": "279574",
+        "Description_lang": "A chest containing a piece of Hero equipment, supplies, gold, and a chance for professions materials.\r\n\r\nThis chest shares a list of rewards with Nebulous Voidcache: Prey.",
+        "Display_lang": "Preyhunter's Hero Chest"
+      },
+      {
+        "ID": "280131",
+        "Description_lang": "Transmute a Nebulous Voidcore into a piece of equipment for your Loot Specialization. Items may be received once per difficulty level until all potential items have been transmuted.\r\n\r\nThis cache shares a list of rewards with Preyhunter's Hero Chest.",
+        "Display_lang": "Nebulous Voidcache: Prey"
+      },
+      {
+        "ID": "281429",
+        "Description_lang": "Contains an item for your Loot Specialization.",
+        "Display_lang": "Cache of Void-Touched Armaments"
+      }
+    ],
+    "sources": {
+      "upstream/wago/ItemXBonusTree.csv": "0eb978b26edbcabb13f1ac2108ae5a8f89fb23662b1d5104b50fc20d7efdcd2a",
+      "upstream/wago/ItemSparse.csv": "f01d63a9a49686df5064042798ee768fdee67a9c42e5ce69299729d9ebbf6ab3"
+    }
+  },
+  "standardDungeonProvenance": {
+    "sources": {
+      "upstream/wago/Map.csv": "9039064c63905730a8112cbb9b805de2f43520040fc9c04cf36d1c548434b524",
+      "upstream/wago/MapDifficulty-12.1.5.70575.csv": "4b92150b816e006ee368f1ceaf2ddf1bec28dadc83d488d22e5fae0ca6839d0b",
+      "upstream/wago/JournalInstance.csv": "86fa8069ef8454b90826f27581a2b0ce705295083a1f5374bb733abc051c7840",
+      "upstream/wago/JournalEncounter.csv": "a1ea294c56801ee05fc5183f355c91b0fdd92ec93f9b9e41fb304a26d577b954",
+      "upstream/wago/WorldStateExpression-12.1.5.70575.csv": "8631a975037b034be2cf5bb4fd2ea84a949831773e04aea7d4e642220d503a80",
+      "upstream/wago/JournalEncounterItem.csv": "5203576d974e31df9ce4c02d05e8a45902b81a4ae91853834ffb48a25debe787"
+    },
+    "counts": {
+      "Normal": 9,
+      "Heroic": 8
+    },
+    "guardedDrops": {
+      "seasonalGate": 52104,
+      "legacyGate": 52105,
+      "replaced": [
+        "158344:2172:Base item (choose level)",
+        "158355:2172:Base item (choose level)",
+        "159236:2172:Base item (choose level)",
+        "159254:2145:Base item (choose level)",
+        "159257:2145:Base item (choose level)",
+        "159303:2172:Base item (choose level)",
+        "159318:2145:Base item (choose level)",
+        "159368:2172:Base item (choose level)",
+        "159370:2145:Base item (choose level)",
+        "159374:2145:Base item (choose level)",
+        "159422:2172:Base item (choose level)",
+        "159423:2172:Base item (choose level)",
+        "159424:2145:Base item (choose level)",
+        "159439:2145:Base item (choose level)"
+      ],
+      "unresolved": [
+        159437
+      ]
+    }
+  },
+  "pvpLootProvenance": {
+    "sources": {
+      "upstream/wago/ItemXBonusTree.csv": "0eb978b26edbcabb13f1ac2108ae5a8f89fb23662b1d5104b50fc20d7efdcd2a",
+      "upstream/wago/ItemBonusTreeNode.csv": "01aeb845cb21ae028ec3918f82e0819a9ad48d945d4b59ebdb8060377ec598a9",
+      "upstream/wago/ItemBonusListGroupEntry.csv": "f07be2bfe219aa9ebd0d2fcfffe716678d951cc8b7b9fd01d7bed5a3cb5ec31c",
+      "upstream/wago/bonuses.json": "559358071f9841713c5afb21efd659f3272838503d4d645a49a96bd399e7f051"
+    },
+    "counts": {
+      "Conquest": 289,
+      "Bloody Tokens": 64,
+      "Honor": 106
+    },
+    "pools": [
+      {
+        "kind": "pvp-1",
+        "source": "Conquest",
+        "name": "Venomous Gladiator's",
+        "tree": 5927,
+        "scalingTree": 5929
+      },
+      {
+        "kind": "pvp-2",
+        "source": "Bloody Tokens",
+        "name": "Venomous Warmonger's",
+        "tree": 5930,
+        "scalingTree": 5931
+      },
+      {
+        "kind": "pvp-3",
+        "source": "Honor",
+        "name": "Venomous Aspirant's",
+        "tree": 5914,
+        "scalingTree": 5926
+      }
+    ]
+  }
+}

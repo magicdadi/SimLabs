@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+upstream/
+.test-output/
+.desktop-test/
+resources/engine/*
+!resources/engine/manifest.json
+resources/source/
+*.log
+*.pem
+!.github/**
+
+/resources/icons/*.jpg
+/public/raid-art/*.jpg
+/resources/.packing-*/

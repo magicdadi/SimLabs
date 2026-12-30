@@ -1,0 +1,819 @@
+{
+  "season": "Midnight Season 2 (12.1)",
+  "upgradeSeasonId": 37,
+  "catalyst": {
+    "currencyId": 3465,
+    "name": "Venomblight Manaflux",
+    "maxCharges": 8,
+    "icon": "inv_10_blacksmithing_craftedoptional_blacksmithdye_earth",
+    "source": {
+      "url": "https://wago.tools/db2/CurrencyTypes/csv?build=12.1.5.70575",
+      "sha256": "c1e91e4e17b622136d7c9a37c597cd0fe2409a2f5ccb494659014b154a04ef1f"
+    }
+  },
+  "_upgradeSeasonId_comment": "The season that owns this patch's upgrade tracks (bonus ids 12817-12854 for season 37). Only items carrying one of THIS season's track bonus ids can still be upgraded \u2014 last season's gear keeps its item level but loses its track, and its levels overlap this season's Adventurer/Veteran steps, so it must not be guessed from item level alone.",
+  "_comment": "Hand-curated once per season. Upgrade tracks, crafted cap and the Voidforged offsets are CONFIRMED against live bonus data for 12.1.0.69299. Raid / M+ / delve / world-boss drop levels are derived from the same track positions season 1 used and are pending in-game confirmation.",
+  "tracks": {
+    "Adventurer": [
+      266,
+      269,
+      272,
+      276,
+      279,
+      282
+    ],
+    "Veteran": [
+      279,
+      282,
+      285,
+      289,
+      292,
+      295
+    ],
+    "Champion": [
+      292,
+      295,
+      298,
+      302,
+      305,
+      308
+    ],
+    "Hero": [
+      305,
+      308,
+      311,
+      315,
+      318,
+      321
+    ],
+    "Myth": [
+      318,
+      321,
+      324,
+      328,
+      331,
+      334
+    ]
+  },
+  "upgradeCrests": {
+    "_comment": "Currency ids from the addon export's upgrade_currencies= line (c:<id>:<amount>), one per track. Each upgrade step costs upgradeCrestCost crests of the item's OWN track \u2014 which is decoded from the item's bonus id, never guessed from its item level. Verified against live bonus data for 12.1: Adventurer 3442, Veteran 3443, Champion 3444, Hero 3445, Myth 3446, 20 crests per step on every track.",
+    "Adventurer": 3442,
+    "Veteran": 3443,
+    "Champion": 3444,
+    "Hero": 3445,
+    "Myth": 3446
+  },
+  "upgradeCrestCost": 20,
+  "upgradeCrestCostDiscounted": 10,
+  "upgradeCrestAchievements": {
+    "_comment": "Account-wide \"Outgrow the use of X Mistcrests\" achievements. Holding one halves that tier's crest cost on every character. Ids appear in the export's upgrade_achievements= line; each needs every core slot's ACCOUNT high-watermark to reach that track's 6/6 item level.",
+    "Adventurer": 62410,
+    "Veteran": 62411,
+    "Champion": 62412,
+    "Hero": 62414,
+    "Myth": 62416
+  },
+  "consumableOptions": {
+    "_comment": "Alternatives for the Top Gear consumables comparison. Season-1 consumables carry into 12.1; the two 12.1 feast foods are included (their stats are not measured yet \u2014 labels say \"new in 12.1\").",
+    "flask": [
+      {
+        "value": "flask_of_the_shattered_sun_2",
+        "label": "Flask of the Shattered Sun (+165 Crit)"
+      },
+      {
+        "value": "flask_of_the_blood_knights_2",
+        "label": "Flask of the Blood Knights (+165 Haste)"
+      },
+      {
+        "value": "flask_of_the_magisters_2",
+        "label": "Flask of the Magisters (+165 Mastery)"
+      },
+      {
+        "value": "flask_of_thalassian_resistance_2",
+        "label": "Flask of Thalassian Resistance (+165 Vers)"
+      }
+    ],
+    "food": [
+      {
+        "value": "royal_roast",
+        "label": "Royal Roast (+50 primary stat)"
+      },
+      {
+        "value": "queldorei_medley",
+        "label": "Quel'dorei Medley (+64 highest secondary)"
+      },
+      {
+        "value": "arcano_cutlets",
+        "label": "Arcano Cutlets (+64 Crit)"
+      },
+      {
+        "value": "felkissed_filet",
+        "label": "Fel-Kissed Filet (+64 Haste)"
+      },
+      {
+        "value": "warped_wise_wings",
+        "label": "Warped Wise Wings (+64 Mastery)"
+      },
+      {
+        "value": "voidkissed_fish_rolls",
+        "label": "Void-Kissed Fish Rolls (+64 Vers)"
+      },
+      {
+        "value": "silvermoon_parade",
+        "label": "Silvermoon Parade (new in 12.1)"
+      },
+      {
+        "value": "harandar_celebration",
+        "label": "Harandar Celebration (new in 12.1)"
+      },
+      {
+        "value": "amani_cornucopia",
+        "label": "Amani Cornucopia"
+      }
+    ],
+    "potion": [
+      {
+        "value": "lights_potential_2",
+        "label": "Light's Potential"
+      },
+      {
+        "value": "potion_of_recklessness_2",
+        "label": "Potion of Recklessness"
+      },
+      {
+        "value": "draught_of_rampant_abandon_2",
+        "label": "Draught of Rampant Abandon"
+      },
+      {
+        "value": "potion_of_zealotry_2",
+        "label": "Potion of Zealotry"
+      }
+    ],
+    "temporary_enchant": [
+      {
+        "value": "thalassian_phoenix_oil_2",
+        "label": "Thalassian Phoenix Oil"
+      }
+    ]
+  },
+  "crafted": {
+    "maxIlvl": 331
+  },
+  "embellishmentOptions": {
+    "_comment": "Craft-time embellishments, simmed by appending the effect bonus id to a crafted host item. The four added in 12.1 are now live alongside the season-1 set. markerBonusIds identify embellished items in an export (8960 = Embellished(2) cap, 13555 = Outdoor Embellished(1)).",
+    "markerBonusIds": [
+      8960,
+      13555
+    ],
+    "options": [
+      {
+        "key": "darkmoon_hunt",
+        "label": "Darkmoon Sigil: Hunt",
+        "bonus": 12693
+      },
+      {
+        "key": "arcanoweave",
+        "label": "Arcanoweave Lining",
+        "bonus": 12384
+      },
+      {
+        "key": "darkmoon_void",
+        "label": "Darkmoon Sigil: Void",
+        "bonus": 13640
+      },
+      {
+        "key": "iris",
+        "label": "Prismatic Focusing Iris",
+        "bonus": 13453
+      },
+      {
+        "key": "iris_bandolier",
+        "label": "Iris + Stabilizing Bandolier (pair)",
+        "bonus": 13453,
+        "secondBonus": 13454
+      },
+      {
+        "key": "devouring",
+        "label": "Devouring Banding",
+        "bonus": 12685
+      },
+      {
+        "key": "spore",
+        "label": "Primal Spore Binding",
+        "bonus": 12687
+      },
+      {
+        "key": "sunfire",
+        "label": "Sunfire Silk Lining",
+        "bonus": 12385
+      },
+      {
+        "key": "darkmoon_blood",
+        "label": "Darkmoon Sigil: Blood",
+        "bonus": 12705
+      },
+      {
+        "key": "darkmoon_rot",
+        "label": "Darkmoon Sigil: Rot",
+        "bonus": 12692
+      },
+      {
+        "key": "ammolite",
+        "label": "Polished Ammolite",
+        "bonus": 13768
+      },
+      {
+        "key": "snakeskin",
+        "label": "Snakeskin Lining",
+        "bonus": 13764
+      },
+      {
+        "key": "adorned_fang",
+        "label": "Adorned Fang",
+        "bonus": 13767
+      },
+      {
+        "key": "ritual_stone",
+        "label": "Hunter's Ritual Stone",
+        "bonus": 13771
+      }
+    ]
+  },
+  "voidcore": {
+    "_comment": "Ascendant Voidforged for season 2. Myth 6/6 -> 344 is exact (bonus 13848 in live data); Hero 331 and crafted 341 follow the game's generic +10 Voidforged offset (bonus 13655) applied to the 321 Hero cap and the 331 crafted cap. Confirm against a tooltip when you see one.",
+    "slots": [
+      "main_hand",
+      "off_hand",
+      "trinket1",
+      "trinket2"
+    ],
+    "mythIlvl": 344,
+    "heroIlvl": 331,
+    "craftedIlvl": 341
+  },
+  "maxIlvl": 344,
+  "droptimizer": {
+    "_comment": "Drop item levels per source. Derived from season-2 track positions; verify against in-game tooltips.",
+    "_raidDifficulties_comment": "FALLBACK ONLY. Each raid item now carries its own drop level, read from its bonus tree when the loot database is built (server/dropLevels.js) \u2014 the level is a property of the item, so bosses later in the instance drop higher. These numbers are used only for the handful of raid items that have no bonus tree, and for caches downloaded before those tables were added. They are Caustic Keeper-Crusher's levels (3/6 on every track), a reasonable middle. Do NOT infer them from a piece someone is wearing \u2014 crest upgrades raise the level above what dropped.",
+    "raidDifficulties": {
+      "LFR": 285,
+      "Normal": 298,
+      "Heroic": 311,
+      "Mythic": 324
+    },
+    "mythicPlusDungeons": [
+      "Altar of Fangs",
+      "Ruby Life Pools",
+      "Temple of Sethraliss",
+      "Kings' Rest",
+      "The Blinding Vale",
+      "Voidscar Arena",
+      "Den of Nalorakk",
+      "Murder Row"
+    ],
+    "mythicPlus": {
+      "minimumBonusKeystone": 2,
+      "endOfDungeon": {
+        "0": 292,
+        "2": 295,
+        "3": 295,
+        "4": 298,
+        "5": 302,
+        "6": 305,
+        "7": 305,
+        "8": 308,
+        "9": 308,
+        "10": 311
+      },
+      "vault": {
+        "0": 302,
+        "2": 305,
+        "3": 305,
+        "4": 308,
+        "5": 308,
+        "6": 311,
+        "7": 315,
+        "8": 315,
+        "9": 315,
+        "10": 318
+      }
+    },
+    "standardDungeonRewards": {
+      "Normal": {"level": 259, "quality": 3},
+      "Heroic": {"level": 276, "quality": 3, "track": "Adventurer",
+        "vault": {"level": 289, "quality": 4, "track": "Veteran"}}
+    },
+    "worldVault": {
+      "1": 279,
+      "2": 282,
+      "3": 285,
+      "4": 289,
+      "5": 292,
+      "6": 298,
+      "7": 302,
+      "8": 305,
+      "9": 305,
+      "10": 305,
+      "11": 305
+    },
+    "preyRewards": {
+      "Normal": {"hunt": 266, "vault": 279},
+      "Hard": {"hunt": 279, "vault": 292},
+      "Nightmare": {"hunt": 292, "vault": 305},
+      "heroChest": 305
+    },
+    "ritualCaches": {"Adventurer": 266, "Veteran": 279},
+    "delveRewards": {
+      "coffer": {"1": 266, "2": 269, "3": 272, "4": 276, "5": 279, "6": 282, "7": 292, "8": 295, "9": 295, "10": 295, "11": 295},
+      "trove": {"4": 282, "5": 289, "6": 295, "7": 302, "8": 305, "9": 305, "10": 305, "11": 305}
+    },
+    "worldBossIlvl": 302,
+    "outdoorIlvl": 295,
+    "rewardPolicy": {
+      "_raidContextBonuses": "ItemBonusTreeNode tree 5741, pinned Live build 12.1.5.70575",
+      "raidContextBonuses": {"13332": "Raid Finder", "13333": "Normal", "13334": "Heroic", "13335": "Mythic"},
+      "venomforged": {
+        "slots": [
+          "main_hand",
+          "off_hand",
+          "neck",
+          "trinket1",
+          "trinket2"
+        ],
+        "Heroic": {
+          "level": 328,
+          "bonusId": 12848
+        },
+        "Mythic": {
+          "level": 341,
+          "bonusId": 12856
+        }
+      },
+      "bonusRollRaid": {
+        "LFR": 292,
+        "Normal": 305,
+        "Heroic": 318,
+        "Mythic": 334
+      },
+      "elevatedMythLevel": 344,
+      "elevatedMythSources": [],
+      "elevatedMythBosses": [
+        "The Coiled Altar",
+        "Ula'tek",
+        "Ulatek",
+        "Ula\u2019tek"
+      ],
+      "bonusLevels": {
+        "12817": 266,
+        "12818": 269,
+        "12819": 272,
+        "12820": 276,
+        "12821": 279,
+        "12822": 282,
+        "12825": 279,
+        "12826": 282,
+        "12827": 285,
+        "12828": 289,
+        "12829": 292,
+        "12830": 295,
+        "12833": 292,
+        "12834": 295,
+        "12835": 298,
+        "12836": 302,
+        "12837": 305,
+        "12838": 308,
+        "12841": 305,
+        "12842": 308,
+        "12843": 311,
+        "12844": 315,
+        "12845": 318,
+        "12846": 321,
+        "12849": 318,
+        "12850": 321,
+        "12851": 324,
+        "12852": 328,
+        "12853": 331,
+        "12854": 334,
+        "13848": 344
+      },
+      "levelBonusIds": {
+        "292": 12833,
+        "305": 12841,
+        "318": 12849,
+        "334": 12854,
+        "344": 13848,
+        "285": 12827,
+        "298": 12835,
+        "311": 12843,
+        "324": 12851
+      },
+      "references": [
+        "https://www.bluetracker.gg/wow/topic/us-en/2317450-curse-of-ulatek-endgame-reward-changes/",
+        "https://www.wowhead.com/ptr/guide/midnight/raids/the-venomous-abyss-rewards-gear-loot",
+        "https://www.wowhead.com/de/guide/midnight/raids/the-unbinding-of-kithix-boss-strategy-abilities-rewards"
+      ],
+      "sourceDropLevels": {
+        "The Tidebound Grotto": {
+          "LFR": 279,
+          "Normal": 292,
+          "Heroic": 305,
+          "Mythic": 318
+        },
+        "The Unbinding of Kith'ix": {
+          "LFR": 285,
+          "Normal": 298,
+          "Heroic": 311,
+          "Mythic": 324
+        }
+      },
+      "trackBonusIds": {
+        "Adventurer": {
+          "266": 12817,
+          "269": 12818,
+          "272": 12819,
+          "276": 12820,
+          "279": 12821,
+          "282": 12822
+        },
+        "Veteran": {
+          "279": 12825,
+          "282": 12826,
+          "285": 12827,
+          "289": 12828,
+          "292": 12829,
+          "295": 12830
+        },
+        "Champion": {
+          "292": 12833,
+          "295": 12834,
+          "298": 12835,
+          "302": 12836,
+          "305": 12837,
+          "308": 12838
+        },
+        "Hero": {
+          "305": 12841,
+          "308": 12842,
+          "311": 12843,
+          "315": 12844,
+          "318": 12845,
+          "321": 12846
+        },
+        "Myth": {
+          "318": 12849,
+          "321": 12850,
+          "324": 12851,
+          "328": 12852,
+          "331": 12853,
+          "334": 12854
+        }
+      }
+    }
+  },
+  "enchantOptions": {
+    "_comment": "Per-slot enchant alternatives (rank-2 ids from SpellItemEnchantment, as used by simc tuning profiles). legs entries carry a stat filter (attack = str/agi specs, int = casters). Options marked \"dps\": false were measured in simc as having no DPS effect (tertiary stats, healer/tank procs) and are hidden. \"stat\" restricts an option to specs with that primary stat.",
+    "weapon": [
+      {
+        "id": 7979,
+        "label": "Strength of Halazzi"
+      },
+      {
+        "id": 7981,
+        "label": "Jan'alai's Precision"
+      },
+      {
+        "id": 7983,
+        "label": "Berserker's Rage"
+      },
+      {
+        "id": 8007,
+        "label": "Worldsoul Cradle",
+        "dps": false
+      },
+      {
+        "id": 8009,
+        "label": "Worldsoul Aegis",
+        "dps": false
+      },
+      {
+        "id": 8011,
+        "label": "Worldsoul Tenacity"
+      },
+      {
+        "id": 8037,
+        "label": "Flames of the Sin'dorei"
+      },
+      {
+        "id": 8039,
+        "label": "Acuity of the Ren'dorei"
+      },
+      {
+        "id": 8041,
+        "label": "Arcane Mastery"
+      }
+    ],
+    "chest": [
+      {
+        "id": 7957,
+        "label": "Mark of Nalorakk",
+        "stat": "str"
+      },
+      {
+        "id": 7985,
+        "label": "Mark of the Rootwarden",
+        "stat": "agi"
+      },
+      {
+        "id": 7987,
+        "label": "Mark of the Worldsoul",
+        "stat": "all"
+      },
+      {
+        "id": 8013,
+        "label": "Mark of the Magister",
+        "stat": "int"
+      }
+    ],
+    "head": [
+      {
+        "id": 7961,
+        "label": "Empowered Hex of Leeching",
+        "dps": false
+      },
+      {
+        "id": 7991,
+        "label": "Empowered Blessing of Speed",
+        "dps": false
+      },
+      {
+        "id": 8017,
+        "label": "Empowered Rune of Avoidance",
+        "dps": false
+      }
+    ],
+    "feet": [
+      {
+        "id": 7963,
+        "label": "Lynx's Dexterity",
+        "dps": false
+      },
+      {
+        "id": 7993,
+        "label": "Shaladrassil's Roots",
+        "dps": false
+      },
+      {
+        "id": 8019,
+        "label": "Farstrider's Hunt",
+        "dps": false
+      }
+    ],
+    "ring": [
+      {
+        "id": 7965,
+        "label": "Amani Mastery"
+      },
+      {
+        "id": 7967,
+        "label": "Eyes of the Eagle"
+      },
+      {
+        "id": 7969,
+        "label": "Zul'jin's Mastery"
+      },
+      {
+        "id": 7995,
+        "label": "Nature's Wrath"
+      },
+      {
+        "id": 7997,
+        "label": "Nature's Fury"
+      },
+      {
+        "id": 8021,
+        "label": "Thalassian Haste"
+      },
+      {
+        "id": 8023,
+        "label": "Thalassian Versatility"
+      },
+      {
+        "id": 8025,
+        "label": "Silvermoon's Alacrity"
+      },
+      {
+        "id": 8027,
+        "label": "Silvermoon's Tenacity"
+      }
+    ],
+    "legs": [
+      {
+        "id": 8159,
+        "label": "Leg kit: Agi/Str + Stamina",
+        "stat": "attack"
+      },
+      {
+        "id": 8163,
+        "label": "Leg kit: Agi/Str + Armor",
+        "stat": "attack"
+      },
+      {
+        "id": 8161,
+        "label": "Leg kit: Agi/Str",
+        "stat": "attack"
+      },
+      {
+        "id": 7935,
+        "label": "Spellthread: Int + Stamina",
+        "stat": "int"
+      },
+      {
+        "id": 7937,
+        "label": "Spellthread: Int + Mana",
+        "stat": "int"
+      }
+    ]
+  },
+  "gemOptions": [
+    {
+      "id": 240898,
+      "label": "Flawless Deadly Amethyst"
+    },
+    {
+      "id": 240904,
+      "label": "Flawless Deadly Garnet"
+    },
+    {
+      "id": 240914,
+      "label": "Flawless Deadly Lapis"
+    },
+    {
+      "id": 240890,
+      "label": "Flawless Deadly Peridot"
+    },
+    {
+      "id": 240896,
+      "label": "Flawless Masterful Amethyst"
+    },
+    {
+      "id": 240908,
+      "label": "Flawless Masterful Garnet"
+    },
+    {
+      "id": 240918,
+      "label": "Flawless Masterful Lapis"
+    },
+    {
+      "id": 240892,
+      "label": "Flawless Masterful Peridot"
+    },
+    {
+      "id": 240900,
+      "label": "Flawless Quick Amethyst"
+    },
+    {
+      "id": 240906,
+      "label": "Flawless Quick Garnet"
+    },
+    {
+      "id": 240916,
+      "label": "Flawless Quick Lapis"
+    },
+    {
+      "id": 240888,
+      "label": "Flawless Quick Peridot"
+    },
+    {
+      "id": 240902,
+      "label": "Flawless Versatile Amethyst"
+    },
+    {
+      "id": 240910,
+      "label": "Flawless Versatile Garnet"
+    },
+    {
+      "id": 240912,
+      "label": "Flawless Versatile Lapis"
+    },
+    {
+      "id": 240894,
+      "label": "Flawless Versatile Peridot"
+    }
+  ],
+  "omniumFolio": {
+    "_comment": "Omnium Folio rune choices (expansion trait tree from game data; entry ids are what omnium_talents= uses). One choice per row.",
+    "rows": [
+      {
+        "row": 1,
+        "choices": [
+          {
+            "entry": 136825,
+            "label": "Void-Touched Orbs"
+          },
+          {
+            "entry": 136822,
+            "label": "Unleashed Fire"
+          }
+        ]
+      },
+      {
+        "row": 2,
+        "choices": [
+          {
+            "entry": 136819,
+            "label": "Self-Mending",
+            "dps": false
+          },
+          {
+            "entry": 136816,
+            "label": "Void-Tainted Shell",
+            "dps": false
+          },
+          {
+            "entry": 136823,
+            "label": "Lynxlike Reflexes",
+            "dps": false
+          }
+        ]
+      },
+      {
+        "row": 3,
+        "choices": [
+          {
+            "entry": 136817,
+            "label": "Lingering"
+          }
+        ]
+      },
+      {
+        "row": 4,
+        "choices": [
+          {
+            "entry": 136815,
+            "label": "Critical Power"
+          },
+          {
+            "entry": 136821,
+            "label": "Burning Haste"
+          },
+          {
+            "entry": 136818,
+            "label": "Masterful Cunning"
+          },
+          {
+            "entry": 136820,
+            "label": "The Versatile Warrior"
+          }
+        ]
+      },
+      {
+        "row": 5,
+        "choices": [
+          {
+            "entry": 136814,
+            "label": "Overload"
+          },
+          {
+            "entry": 136824,
+            "label": "Residual Energy"
+          },
+          {
+            "entry": 136826,
+            "label": "Echoes"
+          }
+        ]
+      }
+    ]
+  },
+  "diamondOptions": {
+    "_comment": "Eversong Diamonds \u2014 the unique special-socket gems. Compared by swapping whichever socket currently holds one.",
+    "options": [
+      {
+        "id": 240967,
+        "label": "Powerful Eversong Diamond (main stat)"
+      },
+      {
+        "id": 240969,
+        "label": "Telluric Eversong Diamond"
+      },
+      {
+        "id": 240971,
+        "label": "Stoic Eversong Diamond"
+      },
+      {
+        "id": 240983,
+        "label": "Indecipherable Eversong Diamond"
+      }
+    ],
+    "knownIds": [
+      240966,
+      240967,
+      240968,
+      240969,
+      240970,
+      240971,
+      240982,
+      240983
+    ]
+  }
+}

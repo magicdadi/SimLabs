@@ -1,0 +1,6 @@
+import {readFileSync,readdirSync,existsSync,writeFileSync,mkdirSync,statSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+const root=resolve(import.meta.dirname,'..'),output=join(root,'resources/licenses/npm');mkdirSync(output,{recursive:true});
+const rows=[];function visit(dir){for(const entry of readdirSync(dir,{withFileTypes:true})){if(!entry.isDirectory()||entry.name.startsWith('.'))continue;const path=join(dir,entry.name);if(entry.name.startsWith('@')){visit(path);continue;}const pkgPath=join(path,'package.json');if(!existsSync(pkgPath))continue;const pkg=JSON.parse(readFileSync(pkgPath));const licenses=readdirSync(path).filter(name=>/^(license|licence|copying|notice)(\.|$)/i.test(name)&&statSync(join(path,name)).isFile());for(const name of licenses)writeFileSync(join(output,`${pkg.name.replaceAll('/','__')}__${name}.txt`),readFileSync(join(path,name)));rows.push({name:pkg.name,version:pkg.version,license:pkg.license||'See package source',repository:pkg.repository?.url||pkg.repository||null});}}
+visit(join(root,'node_modules'));writeFileSync(join(output,'inventory.json'),JSON.stringify(rows,null,2));
+console.log(`Collected installed dependency notices for ${rows.length} packages.`);

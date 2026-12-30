@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "engineCommit": "1b05a8134b08ca7ca6eb504fb2b7c8676ed0ce3c",
+  "checkedAt": "2026-12-15T16:22:39.562Z",
+  "source": "Blizzard icon artwork served by Wowhead/ZAM",
+  "url": "https://wow.zamimg.com/images/wow/icons/large/{icon}.jpg",
+  "mappedNames": 20779,
+  "checked": 127,
+  "downloaded": 127,
+  "remaining": 0,
+  "failures": []
+}

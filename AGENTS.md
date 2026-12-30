@@ -1,0 +1,1 @@
+For Windows feedback builds, use `npm run package:portable` and share the ready-to-run folder and SimLabs.exe as soon as available. Run `npm run test:portable` in place. Do not create portable ZIPs or installers for feedback builds. Preserve existing user files and releases unless cleanup is requested.

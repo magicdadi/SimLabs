@@ -1,0 +1,32 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {CLASS_IDS} from '../src/core/loot-filter.mjs';
+import {CRAFTING_MATERIALS} from '../src/core/crafting.mjs';
+import {table,interfaceIcons,itemArtwork,nativeSpells,spellArtwork,actionArtwork,mappingDelta,activeSpellRows,traitSpellRows} from './vendor/artwork-tables.mjs';
+const root=resolve('.'),read=file=>readFileSync(join(root,file),'utf8'),json=file=>JSON.parse(read(file)),manifest=json('resources/engine/manifest.json'),ptr=json('resources/data/items-ptr.json'),items=json('resources/data/items.json'),custom=json('resources/data/customization.json');
+if(execFileSync('git',['-C','upstream/simc','rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim()!==manifest.commit||ptr.engineCommit!==manifest.commit)throw Error('Artwork source does not match the engine.');
+const cpp=readdirSync('upstream/simc/engine/class_modules/apl').filter(n=>n.endsWith('.cpp')).map(n=>read('upstream/simc/engine/class_modules/apl/'+n)).join('\n'),tokens=new Set([...cpp.matchAll(/"([a-z][a-z0-9_]+)(?:,|")/g)].map(m=>m[1]));
+const symbolic={void_touched:259085,void_touched_augment_rune:259085};
+const sparseText=read('upstream/wago/ItemSparse-'+manifest.gameVersion+'.csv'),sparse=new Map(table(sparseText,['ID','Display_lang']).map(r=>[+r.ID,r.Display_lang]));
+if(sparse.get(259085)!=='Void-Touched Augment Rune'||sparse.get(243734)!=='Thalassian Phoenix Oil')throw Error('Symbolic consumable names do not match this snapshot.');
+const qualityText=read(`upstream/wago/CraftingQuality-${manifest.gameVersion}.csv`),qualities=new Map(table(qualityText,['ID','QualityTier']).map(r=>[+r.ID,+r.QualityTier]));
+for(const choice of custom.consumables)if(choice.kind==='temporary_enchant'&&choice.token.includes('thalassian_phoenix_oil_2'))symbolic[choice.token]=243734;
+const modes={},sources=[{table:'ItemSparse',build:manifest.gameVersion,url:`https://wago.tools/db2/ItemSparse/csv?build=${manifest.gameVersion}`,sha256:createHash('sha256').update(sparseText).digest('hex')}];
+sources.push({table:'CraftingQuality',build:manifest.gameVersion,url:`https://wago.tools/db2/CraftingQuality/csv?build=${manifest.gameVersion}`,sha256:createHash('sha256').update(read(`upstream/wago/CraftingQuality-${manifest.gameVersion}.csv`)).digest('hex')});
+for(const [mode,build]of Object.entries({live:manifest.gameVersion,ptr:ptr.ptrBuild})){
+ const csv=name=>{const path=`upstream/wago/${name}-${build}.csv`,text=read(path);sources.push({table:name,build,url:`https://wago.tools/db2/${name}/csv?build=${build}`,sha256:createHash('sha256').update(text).digest('hex')});return text;};
+ const files=interfaceIcons(csv('ManifestInterfaceData')),definitions=mode==='ptr'?{...items,...ptr.overrides}:items;
+ const materialIds=CRAFTING_MATERIALS.filter(material=>material.item).map(material=>material.id);
+ const ids=new Set([...Object.keys(definitions).map(Number),...custom.gems.map(x=>x.id),...custom.enchants.map(x=>x.itemId),...custom.consumables.map(x=>x.id),...Object.values(symbolic),...materialIds].filter(id=>Number.isSafeInteger(id)&&id>0));
+ const itemText=csv('Item'),oil=table(itemText,['ID','CraftingQualityID']).find(r=>+r.ID===243734);if(qualities.get(+oil?.CraftingQualityID)!==2)throw Error('Weapon oil item rank could not be verified.');
+ const mapped=itemArtwork({item:itemText,appearance:csv('ItemAppearance'),modified:csv('ItemModifiedAppearance'),files,ids}),spells=nativeSpells(read('upstream/simc/engine/dbc/generated/sc_spell_data'+(mode==='ptr'?'_ptr':'')+'.inc')),spellIcons=spellArtwork(csv('SpellMisc'),files,spells),actions=actionArtwork(tokens,spells,spellIcons);
+ const suffix=mode==='ptr'?'_ptr':'',preferred=[...activeSpellRows(read('upstream/simc/engine/dbc/generated/class_spells'+suffix+'.inc')),...traitSpellRows(read('upstream/simc/engine/dbc/generated/trait_data'+suffix+'.inc'))];
+ const classActions=Object.fromEntries(Object.entries(CLASS_IDS).map(([name,id])=>[name,{...actionArtwork(tokens,spells.filter(s=>s.classMask&(1<<(id-1))),spellIcons).actions,...actionArtwork(tokens,preferred.filter(s=>s.classMask&(1<<(id-1))),spellIcons).actions}]));
+ modes[mode]={classActions,items:mapped.icons,spells:spellIcons,actions:actions.actions,unmappedItems:mapped.unmapped,unmappedSpells:spells.filter(s=>!spellIcons[s.id]).map(s=>s.id),ambiguousActions:actions.ambiguous,counts:{itemIds:ids.size,mappedItems:Object.keys(mapped.icons).length,nativeSpells:spells.length,mappedSpells:Object.keys(spellIcons).length,aplTokens:tokens.size,mappedAplTokens:Object.keys(actions.actions).length}};
+}
+const value={consumables:symbolic,schemaVersion:1,engineCommit:manifest.commit,liveBuild:manifest.gameVersion,ptrBuild:ptr.ptrBuild,items:modes.live.items,ptrItems:mappingDelta(modes.live.items,modes.ptr.items),spells:modes.live.spells,ptrSpells:mappingDelta(modes.live.spells,modes.ptr.spells),actions:modes.live.actions,ptrActions:mappingDelta(modes.live.actions,modes.ptr.actions),classActions:modes.live.classActions,ptrClassActions:modes.ptr.classActions};
+writeFileSync('resources/icons/catalog.json',JSON.stringify(value));
+writeFileSync('resources/icons/catalog-provenance.json',JSON.stringify({schemaVersion:1,engineCommit:manifest.commit,extractedAt:new Date().toISOString(),source:'Build-specific Blizzard DB2 item/default-appearance and spell icon fields via Wago.tools; filenames via ManifestInterfaceData',copyright:'World of Warcraft artwork belongs to Blizzard Entertainment. Image files are served by Wowhead/ZAM and are not relicensed as SimLabs code.',selection:'Item direct icon, then default appearance (modifier 0; lowest OrderIndex/ID fallback). Spell icon, then active icon; prefer base difficulty. APL names only map when all matching native rows share one icon; class-specific active/talent spell records take priority over generic spell-name matches; remaining ambiguous names use a labelled fallback.',sources,modes:Object.fromEntries(Object.entries(modes).map(([mode,{counts,unmappedItems,unmappedSpells,ambiguousActions}])=>[mode,{...counts,unmappedItems,unmappedSpells,ambiguousActions}]))},null,2));
+console.log(JSON.stringify(Object.fromEntries(Object.entries(modes).map(([mode,data])=>[mode,data.counts])),null,2));

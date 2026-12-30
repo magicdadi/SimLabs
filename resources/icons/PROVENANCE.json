@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "engineCommit": "1b05a8134b08ca7ca6eb504fb2b7c8676ed0ce3c",
+  "checkedAt": "2026-12-15T16:23:06.102Z",
+  "source": "Build-specific Blizzard DB2 item/default-appearance and spell icon fields via Wago.tools; optional public Wowhead item metadata; image files served by Wowhead/ZAM.",
+  "artwork": "https://wow.zamimg.com/images/wow/icons/large/{icon}.jpg",
+  "copyright": "World of Warcraft artwork belongs to Blizzard Entertainment. These images are not covered by the SimLabs GPL code license. No Raidbots artwork is used.",
+  "uniqueImages": 20942,
+  "imageManifestSha256": "3da62b7a45e4016192628f24cca2b26ba6c647702bc0c14d69e3e21cc050bd02",
+  "evidence": [
+    "catalog-provenance.json",
+    "lookup-overrides.json",
+    "image-sha256.json",
+    "coverage.json",
+    "legacy-item-provenance.json",
+    "currencies.json"
+  ],
+  "notice": "Coverage applies to the pinned catalog. Missing artwork uses a code-drawn placeholder. Catalog/artwork membership does not establish in-game availability."
+}

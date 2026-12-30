@@ -1,0 +1,90 @@
+/* Shared UI roles. Keep the editor, game tooltips, item rarity and chart labels independent. */
+:root {
+  --type-page: 21px;
+  --type-section: 15px;
+  --type-heading: 14px;
+  --type-body: 13px;
+  --type-small: 12px;
+  --section-gap: 12px;
+  --panel-padding: 14px;
+}
+#root .app-shell :is(h1,h2,h3) {
+  font-family: var(--font-ui);
+  line-height: 1.3;
+  font-weight: 700;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+#root .app-shell h1 {
+  font-size: var(--type-page);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  color: #fafafa;
+}
+#root .app-shell h2 {
+  font-size: var(--type-section);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  color: #f4f4f6;
+}
+#root .app-shell h3 {
+  font-size: var(--type-heading);
+  letter-spacing: normal;
+  text-transform: none;
+}
+#root .app-shell .page-title {margin: 0 0 var(--section-gap);}
+#root .app-shell .page-title h1 {margin: 0;}
+#root .main-content .panel-heading {margin-bottom: 10px; gap: 8px;}
+#root .main-content .panel-heading:only-child {margin-bottom: 0;}
+#root .main-content .panel-heading h2 {margin: 0;}
+#root .main-content .panel-heading p {margin: 4px 0 0;}
+#root .app-shell p:not(.wow-item-tooltip *) {
+  font: 400 var(--type-body)/1.45 var(--font-ui);
+  letter-spacing: normal;
+}
+#root .app-shell :is(.field > span:first-child,.toggle-copy strong,summary,.checkbox-grid label) {
+  font: 700 var(--type-body)/1.35 var(--font-ui);
+  letter-spacing: normal;
+}
+#root .app-shell :is(.field small, .toggle-copy small, .panel-heading p, p.small, .character-summary p,
+  .choice-heading p, .reference-hint, .tool-card p, .form-grid small, .recent-row small, .gear-filters, #paste-hint) {
+  font: 400 var(--type-small)/1.4 var(--font-ui);
+  color: var(--muted);
+}
+#root .app-shell #paste-hint.paste-error {color: var(--red);}
+#root .app-shell :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]), select) {
+  font: 400 var(--type-body)/1.3 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+#root .app-shell :is(.button,.text-button,.segmented button,.topgear-section-tabs button,.nav-item) {
+  font: 700 var(--type-body)/1.3 var(--font-ui);
+  letter-spacing: normal;
+}
+#root .app-shell :is(.text-button,.button.small,.topgear-section-tabs button,.choice-heading button,
+  .set-bonus-buttons button,.gear-filter-row button) {
+  font-size: var(--type-small);
+}
+#root .app-shell .run-button {font-size: var(--type-heading);}
+#root .app-shell :is(.reference-box,.topgear-input,.character-strip,.panel):not(.hero,.about-hero) {
+  border-color: var(--line-soft);
+  border-radius: 4px;
+}
+#root .main-content :is(.panel,.reference-box):not(.report-equipment,.report-ranking-panel,.about-hero,.recent-panel,.getting-started,.run-live):has(> .panel-heading) {
+  padding: var(--panel-padding);
+}
+#root .main-content .topgear-input label[for=topgear-paste] {
+  font: 700 var(--type-section)/1.3 var(--font-ui);
+  letter-spacing: .065em;
+}
+#root .main-content .getting-started h2 {margin-top: 0;}
+#root .main-content .hero {min-height: 134px;padding: 20px 26px;}
+#root .main-content .hero-art {transform:translateY(-50%) scale(.5);}
+#root .app-shell :is(.item-ilvl,.numeric,.recent-dps,.report-metrics strong,.run-live dd) {
+  font-variant-numeric: tabular-nums;
+}
+
+#root .main-content .recent-empty p {color: var(--muted);}
+#root .main-content .choice-summary:empty {display:none;}
+#root .app-shell :is(.currency-step,.currency-footer button) {font-size:var(--type-small);}
+#root .app-shell .currency-step {padding-inline:2px;}
+#root .app-shell .notice.neutral {color:var(--muted);}

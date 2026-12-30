@@ -1,0 +1,35 @@
+{
+  "source": "Blizzard currency artwork served by Wowhead/ZAM; names and icon identifiers from Raidbots public bonus metadata",
+  "currencies": [
+    {
+      "id": 3442,
+      "name": "Adventurer Mistcrest",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/inv_121_crest_adventurer.jpg",
+      "sha256": "d1bff1c993c14c785be5a19a01b970cf6883ab9d68510d5bc6970558d320719c"
+    },
+    {
+      "id": 3443,
+      "name": "Veteran Mistcrest",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/inv_121_crest_veteran.jpg",
+      "sha256": "b5988bb0096f1ec69db7e16814e93c02b913f908686d1d4ed5f1a6846d31057f"
+    },
+    {
+      "id": 3444,
+      "name": "Champion Mistcrest",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/inv_121_crest_champion.jpg",
+      "sha256": "b1adc5464b618ecde1dbb07037b9295cd36b1643ae24d3cc05ecc55ee658c6c6"
+    },
+    {
+      "id": 3445,
+      "name": "Hero Mistcrest",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/inv_121_crest_hero.jpg",
+      "sha256": "b862f9f7f596ba0e533da2837fe7fc4a9bfa5a403206826b9f8e6c693399d790"
+    },
+    {
+      "id": 3446,
+      "name": "Myth Mistcrest",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/inv_121_crest_myth.jpg",
+      "sha256": "261d43b7df3532a6246900f43d0cdf85c1744480d7a7be57d2518222353ff30e"
+    }
+  ]
+}

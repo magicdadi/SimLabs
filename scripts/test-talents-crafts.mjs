@@ -1,0 +1,32 @@
+import{_electron as electron}from'playwright';import{mkdirSync,writeFileSync}from'node:fs';import{join,resolve}from'node:path';import assert from'node:assert/strict';
+const out=resolve('.test-output/workshop-ui-'+Date.now());mkdirSync(out,{recursive:true});const env={...process.env,SIMLABS_DATA_DIR:join(out,'user-data')};delete env.ELECTRON_RUN_AS_NODE;
+const app=await electron.launch({...(env.SIMLABS_TEST_EXE?{executablePath:env.SIMLABS_TEST_EXE,args:[]}:{args:[resolve('.')]}),env,timeout:60000});const page=await app.firstWindow(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+const nav=name=>page.locator('.sidebar nav button').filter({has:page.getByText(name,{exact:true})}).click();
+try{
+ await page.context().setOffline(true);
+ await page.getByRole('button',{name:'Try an example',exact:true}).click();
+ await nav('Top Gear');
+ const tree=page.locator('.talent-graph');
+ await tree.locator('summary').click();
+ await tree.locator('.tree-canvas button').first().waitFor();
+ assert.equal(await tree.locator('button[data-picked=true]').count(),31);
+ await tree.getByRole('button',{name:'Slayer',exact:true}).click();
+ assert.equal(await tree.locator('button[data-picked=true]').count(),14);
+ await tree.screenshot({path:join(out,'tree.png')});
+ const folio=page.locator('#enhancement-folio');
+ await page.waitForFunction(()=>document.querySelectorAll('#enhancement-folio img[data-artwork=resolved]').length===13);
+ await folio.screenshot({path:join(out,'folio.png')});
+ await page.getByRole('button',{name:'Crafted Only',exact:true}).click();
+ await page.getByLabel('Crafting tier',{exact:true}).selectOption('myth');
+ await page.getByRole('textbox',{name:'Search items',exact:true}).fill('Spellbreaker');
+ const wrist=page.locator('.item-search-result[data-item-id="237834"]');
+ await wrist.getByText(/2 Spark of Tides.*80 Myth Mistcrest/).waitFor();
+ await page.getByLabel('Crafted embellishment').selectOption('darkmoon_hunt');
+ assert.ok(await wrist.locator('.search-add-item').isDisabled());
+ await page.getByLabel('Crafted embellishment').selectOption('arcanoweave');
+ await wrist.locator('.search-add-item').click();
+ await page.getByText(/Spellbreaker.s Bracers added to Top Gear/).first().waitFor();
+ await page.locator('.item-search').screenshot({path:join(out,'craft.png')});
+ assert.deepEqual(errors,[]);
+ console.log('Passed',out);
+}catch(e){console.log(out,errors);await page.screenshot({path:join(out,'failure.png')});throw e}finally{await app.close()}

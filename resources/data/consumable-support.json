@@ -1,0 +1,716 @@
+{
+  "engineCommit": "1b05a8134b08ca7ca6eb504fb2b7c8676ed0ce3c",
+  "engineSha256": "3a2f275698d0d54793d45dbbd9cf772549fc81ef5adc236a25863a3bc8cfd3cd",
+  "tokens": {
+    "potion:potion_of_recklessness_2": {
+      "ptr": true,
+      "live": true
+    },
+    "potion:potion_of_recklessness_1": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:draught_of_rampant_abandon_2": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:draught_of_rampant_abandon_1": {
+      "ptr": true,
+      "live": true
+    },
+    "potion:potion_of_zealotry_2": {
+      "ptr": true,
+      "live": true
+    },
+    "potion:potion_of_zealotry_1": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:lights_potential_2": {
+      "ptr": true,
+      "live": true
+    },
+    "potion:lights_potential_1": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:flask_of_thalassian_resistance_2": {
+      "ptr": true,
+      "live": true
+    },
+    "flask:flask_of_thalassian_resistance_1": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:flask_of_the_magisters_2": {
+      "ptr": true,
+      "live": true
+    },
+    "flask:flask_of_the_magisters_1": {
+      "ptr": true,
+      "live": true
+    },
+    "flask:flask_of_the_blood_knights_2": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:flask_of_the_blood_knights_1": {
+      "ptr": true,
+      "live": true
+    },
+    "flask:flask_of_the_shattered_sun_2": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:flask_of_the_shattered_sun_1": {
+      "ptr": true,
+      "live": true
+    },
+    "food:queldorei_medley": {
+      "ptr": true,
+      "live": true
+    },
+    "food:blooming_feast": {
+      "live": true,
+      "ptr": true
+    },
+    "food:champions_bento": {
+      "ptr": true,
+      "live": true
+    },
+    "food:royal_roast": {
+      "live": true,
+      "ptr": true
+    },
+    "food:braised_blood_hunter": {
+      "live": true,
+      "ptr": true
+    },
+    "food:crimson_calamari": {
+      "ptr": true,
+      "live": true
+    },
+    "food:tasty_smoked_tetra": {
+      "live": true,
+      "ptr": true
+    },
+    "food:buttered_root_crab": {
+      "live": true,
+      "ptr": true
+    },
+    "food:glitter_skewers": {
+      "live": true,
+      "ptr": true
+    },
+    "food:null_and_void_plate": {
+      "live": true,
+      "ptr": true
+    },
+    "food:sunseared_lumifin": {
+      "live": true,
+      "ptr": true
+    },
+    "food:voidkissed_fish_rolls": {
+      "live": true,
+      "ptr": true
+    },
+    "food:warped_wise_wings": {
+      "live": true,
+      "ptr": true
+    },
+    "food:felkissed_filet": {
+      "live": true,
+      "ptr": true
+    },
+    "food:arcano_cutlets": {
+      "live": true,
+      "ptr": true
+    },
+    "food:twilight_anglers_medley": {
+      "live": true,
+      "ptr": true
+    },
+    "food:spellfire_filet": {
+      "live": true,
+      "ptr": true
+    },
+    "food:wise_tails": {
+      "live": true,
+      "ptr": true
+    },
+    "food:fried_bloomtail": {
+      "live": true,
+      "ptr": true
+    },
+    "food:eversong_pudding": {
+      "live": true,
+      "ptr": true
+    },
+    "food:sunwell_delight": {
+      "live": true,
+      "ptr": true
+    },
+    "food:felberry_figs": {
+      "live": true,
+      "ptr": true
+    },
+    "food:hearthflame_supper": {
+      "live": true,
+      "ptr": true
+    },
+    "food:bloodthistlewrapped_cutlets": {
+      "live": true,
+      "ptr": true
+    },
+    "food:mana_lily_tea": {
+      "live": false,
+      "ptr": false
+    },
+    "food:argentleaf_tea": {
+      "live": false,
+      "ptr": false
+    },
+    "food:sanguithorn_tea": {
+      "live": false,
+      "ptr": false
+    },
+    "food:azeroot_tea": {
+      "live": false,
+      "ptr": false
+    },
+    "food:bloom_skewers": {
+      "live": true,
+      "ptr": true
+    },
+    "food:manainfused_stew": {
+      "live": true,
+      "ptr": true
+    },
+    "food:spiced_biscuits": {
+      "ptr": true,
+      "live": true
+    },
+    "food:silvermoon_standard": {
+      "live": true,
+      "ptr": true
+    },
+    "food:foragers_medley": {
+      "live": true,
+      "ptr": true
+    },
+    "food:quick_sandwich": {
+      "live": true,
+      "ptr": true
+    },
+    "food:portable_snack": {
+      "live": true,
+      "ptr": true
+    },
+    "food:farstrider_rations": {
+      "ptr": true,
+      "live": true
+    },
+    "food:hearty_queldorei_medley": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_blooming_feast": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_champions_bento": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_royal_roast": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_braised_blood_hunter": {
+      "ptr": false,
+      "live": false
+    },
+    "food:hearty_crimson_calamari": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_tasty_smoked_tetra": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_buttered_root_crab": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_glitter_skewers": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_null_and_void_plate": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_sunseared_lumifin": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_voidkissed_fish_rolls": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_warped_wise_wings": {
+      "ptr": false,
+      "live": false
+    },
+    "food:hearty_felkissed_filet": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_arcano_cutlets": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_twilight_anglers_medley": {
+      "ptr": false,
+      "live": false
+    },
+    "food:hearty_spellfire_filet": {
+      "ptr": false,
+      "live": false
+    },
+    "food:hearty_wise_tails": {
+      "ptr": false,
+      "live": false
+    },
+    "food:hearty_fried_bloomtail": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_eversong_pudding": {
+      "ptr": false,
+      "live": false
+    },
+    "food:hearty_sunwell_delight": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_felberry_figs": {
+      "ptr": false,
+      "live": false
+    },
+    "food:hearty_hearthflame_supper": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_bloodthistlewrapped_cutlets": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_bloom_skewers": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_manainfused_stew": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_spiced_biscuits": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_silvermoon_standard": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_foragers_medley": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_quick_sandwich": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_portable_snack": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_farstrider_rations": {
+      "live": false,
+      "ptr": false
+    },
+    "potion:fleeting_lights_potential_1": {
+      "ptr": true,
+      "live": true
+    },
+    "potion:fleeting_lights_potential_2": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:fleeting_potion_of_zealotry_1": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:fleeting_potion_of_zealotry_2": {
+      "ptr": true,
+      "live": true
+    },
+    "potion:fleeting_potion_of_recklessness_2": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:fleeting_potion_of_recklessness_1": {
+      "ptr": true,
+      "live": true
+    },
+    "potion:fleeting_draught_of_rampant_abandon_2": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:fleeting_draught_of_rampant_abandon_1": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:fleeting_flask_of_thalassian_resistance_2": {
+      "ptr": true,
+      "live": true
+    },
+    "flask:fleeting_flask_of_thalassian_resistance_1": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:fleeting_flask_of_the_shattered_sun_1": {
+      "ptr": true,
+      "live": true
+    },
+    "flask:fleeting_flask_of_the_shattered_sun_2": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:fleeting_flask_of_the_blood_knights_1": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:fleeting_flask_of_the_blood_knights_2": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:fleeting_flask_of_the_magisters_1": {
+      "live": true,
+      "ptr": true
+    },
+    "flask:fleeting_flask_of_the_magisters_2": {
+      "live": true,
+      "ptr": true
+    },
+    "food:silvermoon_parade": {
+      "live": true,
+      "ptr": true
+    },
+    "food:harandar_celebration": {
+      "live": true,
+      "ptr": true
+    },
+    "food:impossibly_royal_roast": {
+      "ptr": true,
+      "live": true
+    },
+    "food:flora_frenzy": {
+      "live": true,
+      "ptr": true
+    },
+    "food:hearty_silvermoon_parade": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_harandar_celebration": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_impossibly_royal_roast": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_flora_frenzy": {
+      "live": false,
+      "ptr": false
+    },
+    "potion:liquid_luster_1": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:liquid_luster_2": {
+      "ptr": true,
+      "live": true
+    },
+    "potion:alluring_nostrum_1": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:alluring_nostrum_2": {
+      "live": true,
+      "ptr": true
+    },
+    "potion:fleeting_alluring_nostrum_2": {
+      "ptr": true,
+      "live": true
+    },
+    "food:venomspiced_cutlets": {
+      "live": true,
+      "ptr": true
+    },
+    "food:hearty_venomspiced_cutlets": {
+      "live": false,
+      "ptr": false
+    },
+    "food:puffer_plate": {
+      "live": true,
+      "ptr": true
+    },
+    "food:sweetandsour_skewers": {
+      "live": true,
+      "ptr": true
+    },
+    "food:hearty_puffer_plate": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_sweetandsour_skewers": {
+      "live": false,
+      "ptr": false
+    },
+    "food:amani_cornucopia": {
+      "live": true,
+      "ptr": true
+    },
+    "food:loas_gathering": {
+      "live": true,
+      "ptr": true
+    },
+    "food:feast_of_knowledge": {
+      "live": true,
+      "ptr": true
+    },
+    "food:hearty_amani_cornucopia": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_loas_gathering": {
+      "live": false,
+      "ptr": false
+    },
+    "food:hearty_feast_of_knowledge": {
+      "live": false,
+      "ptr": false
+    },
+    "food:spirit_sprouts": {
+      "live": false,
+      "ptr": false
+    },
+    "augmentation:void_touched_augment_rune": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:thalassian_phoenix_oil_2,if=!(talent.rite_of_adjuration.enabled|talent.rite_of_sanctification.enabled)": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:thalassian_phoenix_oil_2,if=!talent.flametongue_weapon": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:disabled": {
+      "live": true,
+      "ptr": true
+    },
+    "augmentation:void_touched": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_whetstone_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_whetstone_1/off_hand:refulgent_whetstone_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_whetstone_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_whetstone_2/off_hand:refulgent_whetstone_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_weightstone_1": {
+      "ptr": true,
+      "live": true
+    },
+    "temporary_enchant:main_hand:refulgent_weightstone_1/off_hand:refulgent_weightstone_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_weightstone_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_weightstone_2/off_hand:refulgent_weightstone_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_razorstone_1": {
+      "ptr": true,
+      "live": true
+    },
+    "temporary_enchant:main_hand:refulgent_razorstone_1/off_hand:refulgent_razorstone_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_razorstone_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:refulgent_razorstone_2/off_hand:refulgent_razorstone_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:thalassian_phoenix_oil_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:thalassian_phoenix_oil_1/off_hand:thalassian_phoenix_oil_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:thalassian_phoenix_oil_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:thalassian_phoenix_oil_2/off_hand:thalassian_phoenix_oil_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:oil_of_dawn_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:oil_of_dawn_1/off_hand:oil_of_dawn_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:oil_of_dawn_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:oil_of_dawn_2/off_hand:oil_of_dawn_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:smugglers_enchanted_edge_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:smugglers_enchanted_edge_1/off_hand:smugglers_enchanted_edge_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:smugglers_enchanted_edge_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:smugglers_enchanted_edge_2/off_hand:smugglers_enchanted_edge_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:laced_zoomshots_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:laced_zoomshots_2": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:weighted_boomshots_1": {
+      "live": true,
+      "ptr": true
+    },
+    "temporary_enchant:main_hand:weighted_boomshots_2": {
+      "live": true,
+      "ptr": true
+    }
+  },
+  "defaults": {
+    "deathknight_blood": {
+      "live": true,
+      "ptr": true
+    },
+    "deathknight_frost": {
+      "live": true,
+      "ptr": true
+    },
+    "deathknight_unholy": {
+      "live": true,
+      "ptr": true
+    },
+    "demonhunter_vengeance": {
+      "live": true,
+      "ptr": true
+    },
+    "hunter_beast_mastery": {
+      "live": true,
+      "ptr": true
+    },
+    "hunter_marksmanship": {
+      "live": true,
+      "ptr": true
+    },
+    "hunter_survival": {
+      "live": true,
+      "ptr": true
+    },
+    "mage_arcane": {
+      "live": true,
+      "ptr": true
+    },
+    "mage_fire": {
+      "live": true,
+      "ptr": true
+    },
+    "mage_frost": {
+      "live": true,
+      "ptr": true
+    },
+    "paladin_protection": {
+      "live": true,
+      "ptr": true
+    },
+    "priest_shadow": {
+      "live": true,
+      "ptr": true
+    },
+    "rogue_assassination": {
+      "live": true,
+      "ptr": true
+    },
+    "rogue_subtlety": {
+      "live": true,
+      "ptr": true
+    },
+    "shaman_elemental": {
+      "live": true,
+      "ptr": true
+    },
+    "shaman_enhancement": {
+      "live": true,
+      "ptr": true
+    },
+    "warlock_affliction": {
+      "live": true,
+      "ptr": true
+    },
+    "warlock_destruction": {
+      "live": true,
+      "ptr": true
+    }
+  }
+}

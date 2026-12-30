@@ -1,0 +1,33 @@
+/* Full equipment rows share a scale. Socket chips and icon-only rankings stay compact. */
+.app-shell :is(.gear-item, .item-search-result, .drop-candidate-choice, .drop-report-summary td) .item-hover-anchor {
+  gap: 8px;
+  min-width: 0;
+}
+.app-shell :is(.gear-item, .item-search-result, .drop-candidate-choice, .drop-report-summary td) .item-hover-anchor > .item-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 2px;
+}
+.app-shell .drop-candidate-choice .item-hover-anchor { flex: 1 1 auto; }
+.app-shell .drop-item-copy { min-width: 0; }
+.app-shell .craft-equipped-effects .item-hover-anchor { flex: 0 1 auto; }
+.app-shell :is(#topgear-items .gear-item-name, .search-result-name, .drop-item-copy, .drop-report-summary td .item-hover-anchor) strong {
+  font-size: var(--type-body, 13px);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.app-shell :is(.gear-level-stack .item-ilvl, .item-search-result .search-result-level, .drop-item-copy small) {
+  font-size: var(--type-body, 13px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #e5d5a5;
+}
+.app-shell .drop-candidate.excluded :is(strong, small) {color: #a4a5ac;}
+.app-shell :is(.drop-item-copy small > span, .item-search-result .search-result-name small, .drop-report-summary td .item-hover-anchor small) {
+  font-size: var(--type-small, 12px);
+  line-height: 1.35;
+  font-weight: 400;
+  color: #c9cbd1;
+}

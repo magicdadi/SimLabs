@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "engineCommit": "1b05a8134b08ca7ca6eb504fb2b7c8676ed0ce3c",
+  "liveBuild": "12.1.7.71423",
+  "ptrBuild": "12.2.0.71371",
+  "verifiedAt": "2026-12-15T16:12:14.565Z",
+  "source": "Pinned SimulationCraft generated live/PTR item tables",
+  "sourceSha256": {
+    "item_data.inc": "20d6a3adbe6d155b8338ab25cb4b8a9114083d447bcc8cca19014febb4378103",
+    "item_data_ptr.inc": "72608c1ce4a0c9010ea6fcc9be73e5d4317b5ede2f0e652b6f887902717570d5"
+  },
+  "live": {
+    "definitions": 116346,
+    "combatEquipment": 110727,
+    "fieldDifferences": 0,
+    "fields": [
+      "id",
+      "name",
+      "ilvl",
+      "quality",
+      "invType",
+      "classId",
+      "subclassId",
+      "allowableClass",
+      "uniqueEquipped",
+      "socketBonus",
+      "setId",
+      "stats",
+      "statAllocations",
+      "sockets"
+    ]
+  },
+  "ptr": {
+    "definitions": 117705,
+    "combatEquipment": 112058,
+    "additionalIds": 1359,
+    "overrides": 1405
+  },
+  "artwork": {
+    "liveEquipmentWithBundledIcon": 4310,
+    "liveEquipmentWithoutBundledIcon": 106417,
+    "uncachedIcons": "Optional online lookup; placeholder offline until cached. Detailed pinned-build coverage is recorded in resources/icons/coverage.json."
+  },
+  "limits": [
+    "Equipment means supported combat slots; shirts, tabards, profession gear and non-equipment are excluded.",
+    "Catalog membership does not establish in-game availability or seasonal loot coverage.",
+    "Expansion/limit metadata comes from the existing live DB2 snapshot; new PTR-only expansion labels can be unknown."
+  ]
+}

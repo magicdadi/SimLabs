@@ -1,0 +1,39 @@
+name: Validate upstream and refresh offline data
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: upstream-promotion
+  cancel-in-progress: false
+jobs:
+  discover:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    outputs:
+      commit: ${{ steps.discovery.outputs.commit }}
+      tag: ${{ steps.discovery.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: '24'}
+      - id: discovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/discover-upstream.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upstream-discovery
+          path: .test-output/upstream/discovery.json
+  candidate:
+    needs: discover
+    uses: ./.github/workflows/release.yml
+    with:
+      candidateCommit: ${{ needs.discover.outputs.commit }}
+      refreshData: true
+      releaseTag: ${{ needs.discover.outputs.tag }}
+    secrets: inherit

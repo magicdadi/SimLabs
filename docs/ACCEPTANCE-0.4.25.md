@@ -1,0 +1,11 @@
+# SimLabs 0.4.25 acceptance
+
+Step 17 adds the pinned engine’s Beastlord preset as a legacy encounter. The additional timed buffs are Bloodlust in seconds after pull and external Power Infusion as slash-separated cast times on one player profile. Blank untouched fields retain imported settings. Clearing an edited Power Infusion field removes the imported timed buff. Target Dummy disables the external options and the No Buffs button clears external Power Infusion. Direct CLI comparisons cover ten selectable fight styles, a no-buffs case and scheduled buffs. A native report confirms two Power Infusion casts and active Bloodlust. [SimulationCraft source](https://github.com/simulationcraft/simc/tree/710c2408bfd3ae4df71b8cd55cdf01f63fd6c926)
+
+Helter Skelter returned no finite DPS with the test fixture and was omitted. Vantus Rune needs a verified equivalent in the pinned build. Dungeon Route needs route-specific pull data. Beastlord is a legacy test encounter. No current retail encounter is inferred from it.
+
+The public Top Gear reference shows separate equipped labels, Item Search with seasonal filters, and Copy and Modify guidance. The SimLabs contender list sorts by item level and keeps each equipped row visible during a name or ID filter. Include shown adds matching alternatives to a slot without dropping hidden selections. Reset slot falls back to equipped gear. Item Search continues to cover the equipment catalog. The desktop test verifies the count changes from one equipped setup to two legal setups and back. [Raidbots Top Gear](https://www.raidbots.com/simbot/topgear)
+
+The first slice of step 19 shares generation of the crafting quality, chosen secondary stats and effect bonus between the search hover and the native candidate. The pinned PTR catalog also supplies metadata when a PTR search item is added. Backend tests compare the exact preview to a successful Top Gear profileset including the chosen effect and verify that invalid recraft stats on fixed-stat items are rejected. Recipe-by-recipe availability, quality limits and optional-effect compatibility still need data and verification.
+
+The bundled Windows installer is unsigned. Packaged regression results and the offline portable run are recorded in the versioned release verification.

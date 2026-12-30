@@ -1,0 +1,12 @@
+import{readFileSync,writeFileSync,readdirSync,existsSync}from'node:fs';
+const dir='upstream/simc/engine/class_modules/apl',source=readdirSync(dir).filter(n=>n.endsWith('.cpp')).map(n=>readFileSync(dir+'/'+n,'utf8')).join('\n');
+const tokens=new Set([...source.matchAll(/"([a-z][a-z0-9_]+)(?:,|")/g)].map(m=>m[1]));
+const spells=new Map();for(const m of readFileSync('upstream/simc/engine/dbc/generated/sc_spell_data.inc','utf8').matchAll(/^\s*\{ "([^"]+)"\s*,\s*(\d+),/gm)){const name=m[1].toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');if(tokens.has(name)&&!spells.has(name))spells.set(name,+m[2]);}
+let index={ids:{},names:{}};try{index=JSON.parse(readFileSync('resources/icons/spells.json','utf8'));}catch{}
+for(const[name,id]of spells)index.names[name]=id;
+const referenced=new Set(spells.values());
+// Damage reports also contain passive and equipment effects that never appear in an APL.
+for(const folder of ['upstream/simc/engine/class_modules','upstream/simc/engine/player'])for(const file of readdirSync(folder)){if(!file.endsWith('.cpp'))continue;for(const m of readFileSync(folder+'/'+file,'utf8').matchAll(/find_spell\(\s*(\d+)/g))referenced.add(+m[1]);}
+const queue=[...referenced].filter(id=>!index.ids[id]);console.log(`${queue.length} action and effect spell icons to cache.`);let completed=0;
+async function worker(){while(queue.length){const id=queue.shift();try{const r=await fetch(`https://nether.wowhead.com/tooltip/spell/${id}?dataEnv=1&locale=0`,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status);const j=await r.json();if(!/^[a-z0-9_-]+$/.test(j.icon||''))continue;const path='resources/icons/'+j.icon+'.jpg';if(!existsSync(path)){const image=await fetch(`https://wow.zamimg.com/images/wow/icons/large/${j.icon}.jpg`,{signal:AbortSignal.timeout(15000)});if(!image.ok)continue;const bytes=Buffer.from(await image.arrayBuffer());if(bytes.length>100000||bytes[0]!==255||bytes[1]!==216)continue;writeFileSync(path,bytes);}index.ids[id]={icon:j.icon,name:j.name};}catch{}finally{if(++completed%200===0){writeFileSync('resources/icons/spells.json',JSON.stringify(index));console.log(`${completed} checked; ${queue.length} remaining`);}}}}
+await Promise.all(Array.from({length:6},worker));writeFileSync('resources/icons/spells.json',JSON.stringify(index));console.log(`Cached ${Object.keys(index.ids).length} native action spell icons.`);

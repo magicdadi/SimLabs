@@ -1,0 +1,9 @@
+import React,{useEffect,useState}from'react';
+import{ItemHover,ItemIcon}from'./ItemTools';
+import{pretty}from'./Results';
+export default function ResultGear({row,job,catalog,nerd,invoke,setup,reference,comparisonLabel,compact=false}:any){
+ const[items,setItems]=useState<any[]>(row.items||[]);const profile=job.request?.profile+'\n'+(row.overrides||'');
+ useEffect(()=>{if(setup||row.items?.length)return;let live=true;const slots=new Set(String(row.overrides||'').split('\n').filter(l=>/^(head|neck|shoulder|back|chest|wrist|hands|waist|legs|feet|finger[12]|trinket[12]|main_hand|off_hand)=/.test(l)).map(l=>l.split('=')[0]));if(slots.size)invoke('parseProfile',{text:profile}).then((c:any)=>{if(live&&c)setItems([...slots].map(slot=>[...c.items].reverse().find((i:any)=>i.slot===slot)).filter(Boolean));});return()=>{live=false;};},[row.name,setup]);
+ const removed=setup?.changedSlots.filter((slot:string)=>!setup.items.some((item:any)=>item.slot===slot))??[];
+ return <div className={`result-gear-list ${compact?'compact':''}`}>{(setup?setup.items.filter((i:any)=>i.changed):items).map((item:any)=><ItemHover key={item.slot+'-'+item.key} item={item} compareWith={reference?.items?.find((other:any)=>other.slot===item.slot)??item.original} comparisonLabel={comparisonLabel} catalog={catalog} profile={setup?.profile||profile} nerd={nerd}><ItemIcon id={item.id} quality={item.quality}/>{!compact&&<span><small>{pretty(item.slot)}</small><strong>{item.name}</strong><small>{item.ilvl?`Item level ${item.ilvl}`:''}{item.gems?' · Gems':''}{item.enchant?' · Enchanted':''}</small></span>}</ItemHover>)}{removed.map((slot:string)=><span key={slot} className="small gold" title={`${pretty(slot)} removed`} aria-label={`${pretty(slot)} removed`}>{compact?'−':`${pretty(slot)} removed`}</span>)}{!(setup?setup.changedSlots.length:items.length)&&<span className="small muted" aria-label="No gear changes">{compact?'—':'No gear changes from this reference.'}</span>}</div>;
+}
